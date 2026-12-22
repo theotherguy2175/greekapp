@@ -15,5 +15,10 @@ You can check out my running version here:
 
 [Koine Greek Search Demo](https://koine-search.casteel.pw)
 
+## Word forms
+Inflected and variant spellings (οὐκ, ἐξ, οἶδα …) are looked up in `data/forms.json`, built from STEPBible's
+Translators Amalgamated Greek NT ([STEPBible.org](https://stepbible.github.io/STEPBible-Data/), Tyndale House, CC BY 4.0).
+To rebuild, download the two `TAGNT` files from that repository and run `npx tsx scripts/prepare-forms.ts <dir>`.
+
 # Deployment
 This app is containerized, you can see the #docker-compose.yml for more information, as a demo, but it's very simple. It runs on port 3000, and for now the db/auth backend is all local.

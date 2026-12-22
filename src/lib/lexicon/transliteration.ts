@@ -32,3 +32,19 @@ export function normalizeTranslit(input: string): string {
     .toLowerCase()
     .replace(/[^a-z]/g, '')
 }
+
+// Accent-free, punctuation-free lowercase Greek, used to look up word forms
+export function formKey(greek: string): string {
+  return stripDiacritics(greek).toLowerCase().replace(/ς/g, 'σ').replace(/[^α-ω]/g, '')
+}
+
+// Keeps accents and breathings (grave counts as acute) but drops punctuation and elision marks
+export function accentKey(greek: string): string {
+  return greek
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/̀/g, '́')
+    .replace(/[^α-ῴ̈̓̔͂\s]/g, '')
+    .trim()
+    .normalize('NFC')
+}

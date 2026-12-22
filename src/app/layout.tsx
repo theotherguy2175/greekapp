@@ -61,6 +61,13 @@ export default function RootLayout({
             <main className="flex-1">
               {children}
             </main>
+            <footer className="px-4 py-6 text-center text-xs text-stone-400">
+              Word forms and grammar from{" "}
+              <a href="https://stepbible.github.io/STEPBible-Data/" className="underline">
+                STEPBible.org
+              </a>{" "}
+              and Tyndale House (CC BY 4.0)
+            </footer>
           </ClientOnly>
         </Providers>
         <ServiceWorkerRegistrar />

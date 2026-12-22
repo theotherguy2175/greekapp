@@ -3,15 +3,17 @@
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { LexiconEntry } from '@/types/lexicon'
+import { accentKey } from '@/lib/lexicon/transliteration'
 
 interface WordCardProps {
   entry: LexiconEntry
   matchType: 'exact' | 'prefix' | 'fuzzy'
+  form?: { greek: string; grammar: string }
   isBookmarked: boolean
   onToggleBookmark: () => void
 }
 
-export function WordCard({ entry, matchType, isBookmarked, onToggleBookmark }: WordCardProps) {
+export function WordCard({ entry, matchType, form, isBookmarked, onToggleBookmark }: WordCardProps) {
   const { data: session } = useSession()
   const [expanded, setExpanded] = useState(false)
   const [bookmarking, setBookmarking] = useState(false)
@@ -40,6 +42,16 @@ export function WordCard({ entry, matchType, isBookmarked, onToggleBookmark }: W
               </span>
             )}
           </div>
+
+          {form && (
+            <p className="mt-1 text-sm text-stone-500">
+              <span className="text-base text-stone-700" style={{ fontFamily: "'Noto Serif', serif" }}>
+                {form.greek}
+              </span>{' '}
+              {accentKey(form.greek) !== accentKey(entry.greek) && <>is a form of {entry.greek}{' '}</>}
+              · {form.grammar}
+            </p>
+          )}
 
           <p className="mt-1 text-xl text-amber-800 font-semibold">
             {entry.shortDef}

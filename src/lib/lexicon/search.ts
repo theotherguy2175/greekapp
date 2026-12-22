@@ -1,6 +1,8 @@
 import Fuse from 'fuse.js'
 import { LexiconEntry, SearchResult } from '@/types/lexicon'
-import { normalizeTranslit, greekToTranslit, stripDiacritics } from './transliteration'
+import { normalizeTranslit, greekToTranslit, stripDiacritics, formKey, accentKey } from './transliteration'
+import { describeGrammar } from './grammar'
+import formsData from '../../../data/forms.json'
 
 function isGreekInput(text: string): boolean {
   return /[Ͱ-Ͽἀ-῿]/.test(text)
@@ -11,63 +13,12 @@ let bareTranslitMap: Map<LexiconEntry, string> = new Map()
 let stemIndex: Map<string, LexiconEntry[]> = new Map()
 let fuseIndex: Fuse<LexiconEntry>
 
-// Map of common inflected forms to their lemma's Strong's number
-// Covers the most frequently encountered forms in the NT
-const INFLECTED_FORMS: Record<string, string[]> = {
-  // Article ὁ, ἡ, τό (G3588)
-  'ta': ['G3588'], 'to': ['G3588'], 'ton': ['G3588'], 'ten': ['G3588'],
-  'tes': ['G3588'], 'tou': ['G3588'], 'te': ['G3588'], 'tois': ['G3588'],
-  'tais': ['G3588'], 'tous': ['G3588'], 'tas': ['G3588'],
-  'hoi': ['G3588'], 'hai': ['G3588'],
-  // αὐτός (G846)
-  'auton': ['G846'], 'autou': ['G846'], 'auto': ['G846'], 'aute': ['G846'],
-  'autoi': ['G846'], 'autois': ['G846'], 'autas': ['G846'],
-  'auten': ['G846'], 'autes': ['G846'],
-  // ἐγώ (G1473)
-  'emou': ['G1473'], 'mou': ['G1473'], 'emoi': ['G1473'], 'moi': ['G1473'],
-  'eme': ['G1473'], 'me': ['G1473'],
-  // σύ (G4771)
-  'sou': ['G4771'], 'soi': ['G4771'], 'se': ['G4771'],
-  // ἡμεῖς (G2249)
-  'hemon': ['G2249'], 'hemin': ['G2249'], 'hemas': ['G2249'],
-  // οὗτος (G3778)
-  'touto': ['G3778'], 'toutou': ['G3778'], 'touten': ['G3778'],
-  'toutois': ['G3778'], 'tauta': ['G3778'], 'touton': ['G3778'],
-  'haute': ['G3778'], 'hautes': ['G3778'],
-  // εἰμί - to be (G1510)
-  'estin': ['G1510'], 'eimi': ['G1510'], 'este': ['G1510'],
-  'en': ['G1510'], 'esmen': ['G1510'],
-  // λέγω - say (G3004)
-  'legei': ['G3004'], 'legon': ['G3004'], 'legontes': ['G3004'],
-  'lego': ['G3004'], 'legomen': ['G3004'], 'eipe': ['G3004'],
-  'eipen': ['G3004'], 'eipon': ['G3004'],
-  // ἔχω - have (G2192)
-  'echei': ['G2192'], 'echon': ['G2192'], 'echontes': ['G2192'],
-  'echo': ['G2192'], 'echomen': ['G2192'],
-  // γίνομαι - become (G1096)
-  'ginetai': ['G1096'], 'egeneto': ['G1096'], 'gegonen': ['G1096'],
-  // Common inflected nouns
-  'logon': ['G3056'], 'logou': ['G3056'], 'logo': ['G3056'], 'logoi': ['G3056'],
-  'logois': ['G3056'], 'logous': ['G3056'],
-  'theou': ['G2316'], 'theo': ['G2316'], 'theon': ['G2316'],
-  'theoi': ['G2316'], 'theous': ['G2316'],
-  'christou': ['G5547'], 'christo': ['G5547'], 'christon': ['G5547'],
-  'iesou': ['G2424'], 'iesoun': ['G2424'],
-  'pneumatos': ['G4151'], 'pneumati': ['G4151'], 'pneumata': ['G4151'],
-  'pisteos': ['G4102'], 'pistei': ['G4102'], 'pistin': ['G4102'],
-  'agapen': ['G26'], 'agapes': ['G26'], 'agape': ['G26'],
-  'hamartian': ['G266'], 'hamartias': ['G266'], 'hamartiai': ['G266'],
-  'anthropou': ['G444'], 'anthropon': ['G444'], 'anthropo': ['G444'],
-  'anthropoi': ['G444'], 'anthropois': ['G444'], 'anthropous': ['G444'],
-  'kosmou': ['G2889'], 'kosmo': ['G2889'], 'kosmon': ['G2889'],
-  'ouranou': ['G3772'], 'ouranon': ['G3772'], 'ouranois': ['G3772'],
-  'basileian': ['G932'], 'basileias': ['G932'], 'basileia': ['G932'],
-  'zoen': ['G2222'], 'zoes': ['G2222'],
-  'thanatou': ['G2288'], 'thanaton': ['G2288'], 'thanato': ['G2288'],
-  'sarki': ['G4561'], 'sarkos': ['G4561'], 'sarka': ['G4561'],
-  'haimatos': ['G129'], 'haima': ['G129'],
-  'nomou': ['G3551'], 'nomon': ['G3551'], 'nomo': ['G3551'],
-}
+// Every word form in the Greek NT, keyed by accent-free Greek (see scripts/prepare-forms.ts)
+type Form = [form: string, strongsId: string, grammar: string, count: number]
+const FORMS = formsData as unknown as Record<string, Form[]>
+
+// Latin spelling -> Greek form keys, so "ouk" finds οὐκ
+let translitForms: Map<string, string[]> = new Map()
 
 // Common Greek inflectional endings (transliterated), longest first
 // Covers nouns (all declensions), verbs (present/aorist/etc), adjectives
@@ -118,6 +69,17 @@ export function initializeSearch(data: LexiconEntry[]) {
     }
   }
 
+  translitForms = new Map()
+  for (const [key, forms] of Object.entries(FORMS)) {
+    const latin = greekToTranslit(key)
+    const spellings = [latin]
+    // Rough breathing is often typed as a leading "h"
+    if (forms.some(([form]) => form.normalize('NFD').includes('\u0314'))) spellings.push('h' + latin)
+    for (const spelling of spellings) {
+      translitForms.set(spelling, [...(translitForms.get(spelling) ?? []), key])
+    }
+  }
+
   fuseIndex = new Fuse(entries, {
     keys: [
       { name: 'transliteration', weight: 0.6 },
@@ -136,6 +98,41 @@ function addToStemIndex(stem: string, entry: LexiconEntry) {
   } else {
     stemIndex.set(stem, [entry])
   }
+}
+
+// Lemmas that the typed word is a form of, most frequent first.
+// `typed` is the accented Greek input, used to prefer an exact spelling.
+function findByForm(keys: string[], typed = ''): SearchResult[] {
+  const byId = new Map<string, { exact: number; total: number; top: Form; all: Form[] }>()
+  for (const form of keys.flatMap(k => FORMS[k] ?? [])) {
+    const [spelling, id, , count] = form
+    const hit = byId.get(id) ?? { exact: 0, total: 0, top: form, all: [] }
+    hit.all.push(form)
+    if (spelling === typed) hit.exact += count
+    hit.total += count
+    if (count > hit.top[3]) hit.top = form
+    byId.set(id, hit)
+  }
+
+  return [...byId]
+    .sort(([, a], [, b]) => b.exact - a.exact || b.total - a.total)
+    .flatMap(([id, { top, all }]) => {
+      const entry = strongsMap.get(id)
+      if (!entry) return []
+      // One spelling can parse several ways (e.g. nominative or accusative): list them all
+      const parses = all
+        .filter(f => f[0] === top[0])
+        .sort((a, b) => b[3] - a[3])
+        .map(f => describeGrammar(f[2]))
+      const grammar = [...new Set(parses)].join('; or ')
+      return [{ entry, matchType: 'exact' as const, form: { greek: top[0], grammar } }]
+    })
+}
+
+// Form matches first, then anything else that isn't already listed
+function merge(first: SearchResult[], rest: SearchResult[], limit: number): SearchResult[] {
+  const seen = new Set(first.map(r => r.entry.strongsId))
+  return [...first, ...rest.filter(r => !seen.has(r.entry.strongsId))].slice(0, limit)
 }
 
 function findByStem(query: string): LexiconEntry[] {
@@ -175,11 +172,7 @@ export function search(query: string, limit = 20): SearchResult[] {
   const normalized = normalizeTranslit(queryTrimmed)
   if (!normalized) return []
 
-  // Check for known inflected forms first (these are high-confidence matches)
-  const inflectedIds = INFLECTED_FORMS[normalized]
-  const inflectedMatches = inflectedIds
-    ? inflectedIds.map(id => strongsMap.get(id)).filter((e): e is LexiconEntry => !!e)
-    : []
+  const formMatches = findByForm(translitForms.get(normalized) ?? [])
 
   // Tier 1: exact and prefix match on transliteration
   const prefixMatches = entries
@@ -199,31 +192,17 @@ export function search(query: string, limit = 20): SearchResult[] {
     })
     .slice(0, limit)
 
-  // Merge: inflected form matches at top, then prefix matches (deduped)
-  if (inflectedMatches.length > 0 || prefixMatches.length > 0) {
-    const seen = new Set<string>()
-    const combined: SearchResult[] = []
-
-    for (const entry of inflectedMatches) {
-      seen.add(entry.strongsId)
-      combined.push({ entry, matchType: 'exact' })
-    }
-    for (const entry of prefixMatches) {
-      if (!seen.has(entry.strongsId)) {
-        seen.add(entry.strongsId)
-        combined.push({
-          entry,
-          matchType: entry.transliteration === normalized ||
-            (bareTranslitMap.get(entry) || '') === normalized
-            ? 'exact' : 'prefix',
-        })
-      }
-    }
-
-    if (combined.length > 0) {
-      return combined.slice(0, limit)
-    }
-  }
+  const combined = merge(
+    formMatches,
+    prefixMatches.map(entry => ({
+      entry,
+      matchType: entry.transliteration === normalized ||
+        (bareTranslitMap.get(entry) || '') === normalized
+        ? 'exact' : 'prefix',
+    })),
+    limit,
+  )
+  if (combined.length > 0) return combined
 
   // Tier 3: stem/inflection matching (strip endings to find root)
   const stemMatches = findByStem(normalized)
@@ -250,6 +229,8 @@ export function search(query: string, limit = 20): SearchResult[] {
 function searchGreek(query: string, limit: number): SearchResult[] {
   const bare = stripDiacritics(query).toLowerCase()
 
+  const formMatches = findByForm([formKey(query)], accentKey(query))
+
   // Exact and prefix match on greekBare (diacritics-stripped Greek)
   const matches = entries
     .filter(e => {
@@ -266,11 +247,15 @@ function searchGreek(query: string, limit: number): SearchResult[] {
     })
     .slice(0, limit)
 
-  if (matches.length > 0) {
-    return matches.map(entry => ({
-      entry,
-      matchType: entry.greekBare.toLowerCase() === bare ? 'exact' : 'prefix',
-    }))
+  if (formMatches.length > 0 || matches.length > 0) {
+    return merge(
+      formMatches,
+      matches.map(entry => ({
+        entry,
+        matchType: entry.greekBare.toLowerCase() === bare ? 'exact' : 'prefix',
+      })),
+      limit,
+    )
   }
 
   // Fallback: convert Greek input to transliteration and search normally
