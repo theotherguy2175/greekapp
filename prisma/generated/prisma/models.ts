@@ -10,4 +10,7 @@
  */
 export type * from './models/User'
 export type * from './models/Flashcard'
+export type * from './models/VocabStatus'
+export type * from './models/StatusEvent'
+export type * from './models/ReviewLog'
 export type * from './commonInputTypes'

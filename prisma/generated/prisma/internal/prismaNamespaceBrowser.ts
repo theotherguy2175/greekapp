@@ -52,7 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Flashcard: 'Flashcard'
+  Flashcard: 'Flashcard',
+  VocabStatus: 'VocabStatus',
+  StatusEvent: 'StatusEvent',
+  ReviewLog: 'ReviewLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -72,6 +75,7 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   passwordHash: 'passwordHash',
+  oidcSub: 'oidcSub',
   name: 'name',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -90,11 +94,54 @@ export const FlashcardScalarFieldEnum = {
   known: 'known',
   reviewCount: 'reviewCount',
   lastReviewed: 'lastReviewed',
+  lemma: 'lemma',
+  due: 'due',
+  stability: 'stability',
+  difficulty: 'difficulty',
+  scheduledDays: 'scheduledDays',
+  learningSteps: 'learningSteps',
+  reps: 'reps',
+  lapses: 'lapses',
+  state: 'state',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type FlashcardScalarFieldEnum = (typeof FlashcardScalarFieldEnum)[keyof typeof FlashcardScalarFieldEnum]
+
+
+export const VocabStatusScalarFieldEnum = {
+  userId: 'userId',
+  lemma: 'lemma',
+  status: 'status',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VocabStatusScalarFieldEnum = (typeof VocabStatusScalarFieldEnum)[keyof typeof VocabStatusScalarFieldEnum]
+
+
+export const StatusEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  lemma: 'lemma',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  source: 'source',
+  at: 'at'
+} as const
+
+export type StatusEventScalarFieldEnum = (typeof StatusEventScalarFieldEnum)[keyof typeof StatusEventScalarFieldEnum]
+
+
+export const ReviewLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  cardId: 'cardId',
+  rating: 'rating',
+  at: 'at'
+} as const
+
+export type ReviewLogScalarFieldEnum = (typeof ReviewLogScalarFieldEnum)[keyof typeof ReviewLogScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -11,10 +11,12 @@ import { FlashcardReview } from '@/components/flashcards/FlashcardReview'
 export default function FlashcardsContent() {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { cards, isLoading, createCard, updateCard, deleteCard } = useFlashcards()
+  const { cards, isLoading, createCard, updateCard, deleteCard, reviewCard } = useFlashcards()
   const [showForm, setShowForm] = useState(false)
   const [editingCard, setEditingCard] = useState<{ id: string; front: string; back: string } | null>(null)
-  const [reviewMode, setReviewMode] = useState(false)
+  // The cards being reviewed, fixed when the review starts
+  const [reviewing, setReviewing] = useState<typeof cards | null>(null)
+  const [now] = useState(() => Date.now())
 
   if (status === 'loading') {
     return (
@@ -41,26 +43,15 @@ export default function FlashcardsContent() {
     )
   }
 
-  if (reviewMode) {
+  if (reviewing) {
     return (
       <div className="max-w-lg mx-auto px-4 py-8">
-        <FlashcardReview
-          cards={cards}
-          onMark={async (id, known) => {
-            const card = cards.find(c => c.id === id)
-            if (card) {
-              await updateCard(id, {
-                known,
-                reviewCount: (card.reviewCount || 0) + 1,
-                lastReviewed: new Date().toISOString(),
-              } as Record<string, unknown>)
-            }
-          }}
-          onExit={() => setReviewMode(false)}
-        />
+        <FlashcardReview cards={reviewing} onRate={reviewCard} onExit={() => setReviewing(null)} />
       </div>
     )
   }
+
+  const due = cards.filter(c => !c.due || Date.parse(c.due) <= now)
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -75,10 +66,10 @@ export default function FlashcardsContent() {
           </button>
           {cards.length > 0 && (
             <button
-              onClick={() => setReviewMode(true)}
+              onClick={() => setReviewing(due.length ? due : cards)}
               className="px-4 py-2 border border-amber-700 text-amber-700 rounded-lg text-sm font-medium hover:bg-amber-50 transition-colors"
             >
-              Review ({cards.length})
+              {due.length ? `Review ${due.length} due` : `Nothing due: review all ${cards.length}`}
             </button>
           )}
         </div>

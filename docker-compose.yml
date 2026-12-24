@@ -7,6 +7,14 @@ services:
       - DATABASE_URL=file:/app/data/db/prod.db
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-change-me-in-production}
       - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
+      # Password sign-up is closed unless this is "true"
+      - ALLOW_SIGNUP=${ALLOW_SIGNUP:-false}
+      # Optional: Pocket ID sign-in and the MCP server (see README)
+      - OIDC_ISSUER=${OIDC_ISSUER:-}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-}
+      - OIDC_SUBJECTS=${OIDC_SUBJECTS:-}
+      - MCP_PUBLIC_URL=${MCP_PUBLIC_URL:-}
+      - MCP_CLIENT_IDS=${MCP_CLIENT_IDS:-}
     volumes:
       - db-data:/app/data/db
     restart: unless-stopped

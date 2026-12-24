@@ -28,6 +28,7 @@ export type UserMinAggregateOutputType = {
   id: string | null
   email: string | null
   passwordHash: string | null
+  oidcSub: string | null
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -37,6 +38,7 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   email: string | null
   passwordHash: string | null
+  oidcSub: string | null
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -46,6 +48,7 @@ export type UserCountAggregateOutputType = {
   id: number
   email: number
   passwordHash: number
+  oidcSub: number
   name: number
   createdAt: number
   updatedAt: number
@@ -57,6 +60,7 @@ export type UserMinAggregateInputType = {
   id?: true
   email?: true
   passwordHash?: true
+  oidcSub?: true
   name?: true
   createdAt?: true
   updatedAt?: true
@@ -66,6 +70,7 @@ export type UserMaxAggregateInputType = {
   id?: true
   email?: true
   passwordHash?: true
+  oidcSub?: true
   name?: true
   createdAt?: true
   updatedAt?: true
@@ -75,6 +80,7 @@ export type UserCountAggregateInputType = {
   id?: true
   email?: true
   passwordHash?: true
+  oidcSub?: true
   name?: true
   createdAt?: true
   updatedAt?: true
@@ -157,6 +163,7 @@ export type UserGroupByOutputType = {
   id: string
   email: string
   passwordHash: string
+  oidcSub: string | null
   name: string | null
   createdAt: Date
   updatedAt: Date
@@ -187,25 +194,34 @@ export type UserWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
+  oidcSub?: Prisma.StringNullableFilter<"User"> | string | null
   name?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   flashcards?: Prisma.FlashcardListRelationFilter
+  vocab?: Prisma.VocabStatusListRelationFilter
+  events?: Prisma.StatusEventListRelationFilter
+  reviews?: Prisma.ReviewLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  oidcSub?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   flashcards?: Prisma.FlashcardOrderByRelationAggregateInput
+  vocab?: Prisma.VocabStatusOrderByRelationAggregateInput
+  events?: Prisma.StatusEventOrderByRelationAggregateInput
+  reviews?: Prisma.ReviewLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
+  oidcSub?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -214,12 +230,16 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   flashcards?: Prisma.FlashcardListRelationFilter
-}, "id" | "email">
+  vocab?: Prisma.VocabStatusListRelationFilter
+  events?: Prisma.StatusEventListRelationFilter
+  reviews?: Prisma.ReviewLogListRelationFilter
+}, "id" | "email" | "oidcSub">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  oidcSub?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -235,6 +255,7 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
+  oidcSub?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   name?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -244,46 +265,63 @@ export type UserCreateInput = {
   id?: string
   email: string
   passwordHash: string
+  oidcSub?: string | null
   name?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  vocab?: Prisma.VocabStatusCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
   id?: string
   email: string
   passwordHash: string
+  oidcSub?: string | null
   name?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  vocab?: Prisma.VocabStatusUncheckedCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flashcards?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  vocab?: Prisma.VocabStatusUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  vocab?: Prisma.VocabStatusUncheckedUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
   id?: string
   email: string
   passwordHash: string
+  oidcSub?: string | null
   name?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -293,6 +331,7 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -302,6 +341,7 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -311,6 +351,7 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  oidcSub?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -320,6 +361,7 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  oidcSub?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -329,6 +371,7 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  oidcSub?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -365,22 +408,72 @@ export type UserUpdateOneRequiredWithoutFlashcardsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFlashcardsInput, Prisma.UserUpdateWithoutFlashcardsInput>, Prisma.UserUncheckedUpdateWithoutFlashcardsInput>
 }
 
+export type UserCreateNestedOneWithoutVocabInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVocabInput, Prisma.UserUncheckedCreateWithoutVocabInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVocabInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVocabNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVocabInput, Prisma.UserUncheckedCreateWithoutVocabInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVocabInput
+  upsert?: Prisma.UserUpsertWithoutVocabInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVocabInput, Prisma.UserUpdateWithoutVocabInput>, Prisma.UserUncheckedUpdateWithoutVocabInput>
+}
+
+export type UserCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEventsInput, Prisma.UserUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEventsInput, Prisma.UserUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.UserUpsertWithoutEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEventsInput, Prisma.UserUpdateWithoutEventsInput>, Prisma.UserUncheckedUpdateWithoutEventsInput>
+}
+
+export type UserCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.UserUpsertWithoutReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsInput, Prisma.UserUpdateWithoutReviewsInput>, Prisma.UserUncheckedUpdateWithoutReviewsInput>
+}
+
 export type UserCreateWithoutFlashcardsInput = {
   id?: string
   email: string
   passwordHash: string
+  oidcSub?: string | null
   name?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  vocab?: Prisma.VocabStatusCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFlashcardsInput = {
   id?: string
   email: string
   passwordHash: string
+  oidcSub?: string | null
   name?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  vocab?: Prisma.VocabStatusUncheckedCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFlashcardsInput = {
@@ -403,18 +496,230 @@ export type UserUpdateWithoutFlashcardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vocab?: Prisma.VocabStatusUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFlashcardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vocab?: Prisma.VocabStatusUncheckedUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutVocabInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  oidcSub?: string | null
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  flashcards?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutVocabInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  oidcSub?: string | null
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutVocabInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVocabInput, Prisma.UserUncheckedCreateWithoutVocabInput>
+}
+
+export type UserUpsertWithoutVocabInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVocabInput, Prisma.UserUncheckedUpdateWithoutVocabInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVocabInput, Prisma.UserUncheckedCreateWithoutVocabInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVocabInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVocabInput, Prisma.UserUncheckedUpdateWithoutVocabInput>
+}
+
+export type UserUpdateWithoutVocabInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcards?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVocabInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  oidcSub?: string | null
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  flashcards?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  vocab?: Prisma.VocabStatusCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  oidcSub?: string | null
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  vocab?: Prisma.VocabStatusUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewLogUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEventsInput, Prisma.UserUncheckedCreateWithoutEventsInput>
+}
+
+export type UserUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEventsInput, Prisma.UserUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEventsInput, Prisma.UserUncheckedCreateWithoutEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEventsInput, Prisma.UserUncheckedUpdateWithoutEventsInput>
+}
+
+export type UserUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcards?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  vocab?: Prisma.VocabStatusUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  vocab?: Prisma.VocabStatusUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewLogUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReviewsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  oidcSub?: string | null
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  flashcards?: Prisma.FlashcardCreateNestedManyWithoutUserInput
+  vocab?: Prisma.VocabStatusCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  oidcSub?: string | null
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutUserInput
+  vocab?: Prisma.VocabStatusUncheckedCreateNestedManyWithoutUserInput
+  events?: Prisma.StatusEventUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+}
+
+export type UserUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewsInput, Prisma.UserUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewsInput, Prisma.UserUncheckedUpdateWithoutReviewsInput>
+}
+
+export type UserUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcards?: Prisma.FlashcardUpdateManyWithoutUserNestedInput
+  vocab?: Prisma.VocabStatusUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  oidcSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutUserNestedInput
+  vocab?: Prisma.VocabStatusUncheckedUpdateManyWithoutUserNestedInput
+  events?: Prisma.StatusEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -424,10 +729,16 @@ export type UserUncheckedUpdateWithoutFlashcardsInput = {
 
 export type UserCountOutputType = {
   flashcards: number
+  vocab: number
+  events: number
+  reviews: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   flashcards?: boolean | UserCountOutputTypeCountFlashcardsArgs
+  vocab?: boolean | UserCountOutputTypeCountVocabArgs
+  events?: boolean | UserCountOutputTypeCountEventsArgs
+  reviews?: boolean | UserCountOutputTypeCountReviewsArgs
 }
 
 /**
@@ -447,15 +758,40 @@ export type UserCountOutputTypeCountFlashcardsArgs<ExtArgs extends runtime.Types
   where?: Prisma.FlashcardWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVocabArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VocabStatusWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StatusEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  oidcSub?: boolean
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   flashcards?: boolean | Prisma.User$flashcardsArgs<ExtArgs>
+  vocab?: boolean | Prisma.User$vocabArgs<ExtArgs>
+  events?: boolean | Prisma.User$eventsArgs<ExtArgs>
+  reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -463,6 +799,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  oidcSub?: boolean
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -472,6 +809,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  oidcSub?: boolean
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -481,14 +819,18 @@ export type UserSelectScalar = {
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  oidcSub?: boolean
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "oidcSub" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   flashcards?: boolean | Prisma.User$flashcardsArgs<ExtArgs>
+  vocab?: boolean | Prisma.User$vocabArgs<ExtArgs>
+  events?: boolean | Prisma.User$eventsArgs<ExtArgs>
+  reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -498,11 +840,15 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     flashcards: Prisma.$FlashcardPayload<ExtArgs>[]
+    vocab: Prisma.$VocabStatusPayload<ExtArgs>[]
+    events: Prisma.$StatusEventPayload<ExtArgs>[]
+    reviews: Prisma.$ReviewLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string
     passwordHash: string
+    oidcSub: string | null
     name: string | null
     createdAt: Date
     updatedAt: Date
@@ -901,6 +1247,9 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   flashcards<T extends Prisma.User$flashcardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$flashcardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  vocab<T extends Prisma.User$vocabArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vocabArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VocabStatusPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.User$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StatusEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.User$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -933,6 +1282,7 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
+  readonly oidcSub: Prisma.FieldRef<"User", 'String'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -1348,6 +1698,78 @@ export type User$flashcardsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.FlashcardScalarFieldEnum | Prisma.FlashcardScalarFieldEnum[]
+}
+
+/**
+ * User.vocab
+ */
+export type User$vocabArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VocabStatus
+   */
+  select?: Prisma.VocabStatusSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VocabStatus
+   */
+  omit?: Prisma.VocabStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VocabStatusInclude<ExtArgs> | null
+  where?: Prisma.VocabStatusWhereInput
+  orderBy?: Prisma.VocabStatusOrderByWithRelationInput | Prisma.VocabStatusOrderByWithRelationInput[]
+  cursor?: Prisma.VocabStatusWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VocabStatusScalarFieldEnum | Prisma.VocabStatusScalarFieldEnum[]
+}
+
+/**
+ * User.events
+ */
+export type User$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StatusEvent
+   */
+  select?: Prisma.StatusEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StatusEvent
+   */
+  omit?: Prisma.StatusEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StatusEventInclude<ExtArgs> | null
+  where?: Prisma.StatusEventWhereInput
+  orderBy?: Prisma.StatusEventOrderByWithRelationInput | Prisma.StatusEventOrderByWithRelationInput[]
+  cursor?: Prisma.StatusEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StatusEventScalarFieldEnum | Prisma.StatusEventScalarFieldEnum[]
+}
+
+/**
+ * User.reviews
+ */
+export type User$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReviewLog
+   */
+  select?: Prisma.ReviewLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReviewLog
+   */
+  omit?: Prisma.ReviewLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewLogInclude<ExtArgs> | null
+  where?: Prisma.ReviewLogWhereInput
+  orderBy?: Prisma.ReviewLogOrderByWithRelationInput | Prisma.ReviewLogOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewLogScalarFieldEnum | Prisma.ReviewLogScalarFieldEnum[]
 }
 
 /**
