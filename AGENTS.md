@@ -12,5 +12,7 @@ Next.js + Prisma (SQLite) NT Greek dictionary with flash cards. Live: https://ko
 - `data/lexicon.json`: one entry per Strong's number, built by `scripts/prepare-lexicon.ts` from `data/raw/`.
 - `data/forms.json`: every NT word form -> Strong's number, built by `scripts/prepare-forms.ts` from TAGNT. Don't hand-edit
   or commit the raw TAGNT files. Keep the STEPBible credit (CC BY 4.0) in the footer and README.
+- `data/spellings.json`: spelling-change notes with NT examples, built by `scripts/prepare-spellings.ts` (rules and
+  wording live there). Check a new rule against the text before claiming it.
 - Search: `src/lib/lexicon/search.ts` (form matches, then lemma prefix, then suffix stripping, then fuzzy).
 - `npm ci` on the NAS share is extremely slow; install on local disk.

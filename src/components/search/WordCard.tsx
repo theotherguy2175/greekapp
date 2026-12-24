@@ -2,18 +2,21 @@
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
-import { LexiconEntry } from '@/types/lexicon'
+import { LexiconEntry, Spelling } from '@/types/lexicon'
+import { SpellingNote } from './SpellingNote'
 import { accentKey } from '@/lib/lexicon/transliteration'
 
 interface WordCardProps {
   entry: LexiconEntry
   matchType: 'exact' | 'prefix' | 'fuzzy'
   form?: { greek: string; grammar: string }
+  spelling?: Spelling
+  typed: string
   isBookmarked: boolean
   onToggleBookmark: () => void
 }
 
-export function WordCard({ entry, matchType, form, isBookmarked, onToggleBookmark }: WordCardProps) {
+export function WordCard({ entry, matchType, form, spelling, typed, isBookmarked, onToggleBookmark }: WordCardProps) {
   const { data: session } = useSession()
   const [expanded, setExpanded] = useState(false)
   const [bookmarking, setBookmarking] = useState(false)
@@ -50,12 +53,16 @@ export function WordCard({ entry, matchType, form, isBookmarked, onToggleBookmar
               </span>{' '}
               {accentKey(form.greek) !== accentKey(entry.greek) && <>is a form of {entry.greek}{' '}</>}
               · {form.grammar}
+              {/* Show Latin-letter input next to the Greek it matched */}
+              {/^[a-z]+$/i.test(typed) && <> · you typed “{typed}”</>}
             </p>
           )}
 
           <p className="mt-1 text-xl text-amber-800 font-semibold">
             {entry.shortDef}
           </p>
+
+          {form && <SpellingNote entry={entry} form={form.greek} spelling={spelling} />}
 
           {/* Divider */}
           <div className="mt-3 pt-3 border-t border-stone-100">

@@ -20,5 +20,8 @@ Inflected and variant spellings (οὐκ, ἐξ, οἶδα …) are looked up in
 Translators Amalgamated Greek NT ([STEPBible.org](https://stepbible.github.io/STEPBible-Data/), Tyndale House, CC BY 4.0).
 To rebuild, download the two `TAGNT` files from that repository and run `npx tsx scripts/prepare-forms.ts <dir>`.
 
+`data/spellings.json` (why a word is spelled οὐκ, ἐξ, ἀφ’ …) is built the same way with
+`npx tsx scripts/prepare-spellings.ts <dir>`; the rules and explanations live in that script.
+
 # Deployment
 This app is containerized, you can see the #docker-compose.yml for more information, as a demo, but it's very simple. It runs on port 3000, and for now the db/auth backend is all local.

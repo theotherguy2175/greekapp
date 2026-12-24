@@ -1,8 +1,9 @@
 import Fuse from 'fuse.js'
-import { LexiconEntry, SearchResult } from '@/types/lexicon'
+import { LexiconEntry, SearchResult, Spelling } from '@/types/lexicon'
 import { normalizeTranslit, greekToTranslit, stripDiacritics, formKey, accentKey } from './transliteration'
 import { describeGrammar } from './grammar'
 import formsData from '../../../data/forms.json'
+import spellingsData from '../../../data/spellings.json'
 
 function isGreekInput(text: string): boolean {
   return /[Ͱ-Ͽἀ-῿]/.test(text)
@@ -16,6 +17,9 @@ let fuseIndex: Fuse<LexiconEntry>
 // Every word form in the Greek NT, keyed by accent-free Greek (see scripts/prepare-forms.ts)
 type Form = [form: string, strongsId: string, grammar: string, count: number]
 const FORMS = formsData as unknown as Record<string, Form[]>
+
+// Spelling notes (see scripts/prepare-spellings.ts)
+const SPELLINGS = spellingsData as unknown as { groups: Spelling[]; index: Record<string, number> }
 
 // Latin spelling -> Greek form keys, so "ouk" finds οὐκ
 let translitForms: Map<string, string[]> = new Map()
@@ -120,12 +124,18 @@ function findByForm(keys: string[], typed = ''): SearchResult[] {
       const entry = strongsMap.get(id)
       if (!entry) return []
       // One spelling can parse several ways (e.g. nominative or accusative): list them all
-      const parses = all
-        .filter(f => f[0] === top[0])
-        .sort((a, b) => b[3] - a[3])
-        .map(f => describeGrammar(f[2]))
+      const sameSpelling = all.filter(f => f[0] === top[0]).sort((a, b) => b[3] - a[3])
+      const parses = sameSpelling.map(f => describeGrammar(f[2]))
+      const key = `${id} ${formKey(top[0])}`
+      const group = SPELLINGS.index[key]
+        ?? sameSpelling.map(f => SPELLINGS.index[`${key} ${f[2]}`]).find(g => g !== undefined)
       const grammar = [...new Set(parses)].join('; or ')
-      return [{ entry, matchType: 'exact' as const, form: { greek: top[0], grammar } }]
+      return [{
+        entry,
+        matchType: 'exact' as const,
+        form: { greek: top[0], grammar },
+        spelling: group === undefined ? undefined : SPELLINGS.groups[group],
+      }]
     })
 }
 
