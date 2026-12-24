@@ -12,7 +12,7 @@ interface Card {
 
 interface FlashcardReviewProps {
   cards: Card[]
-  onMark: (id: string, known: boolean) => Promise<void>
+  onRate: (id: string, rating: number) => Promise<unknown>
   onExit: () => void
 }
 
@@ -25,7 +25,14 @@ function shuffle<T>(arr: T[]): T[] {
   return a
 }
 
-export function FlashcardReview({ cards, onMark, onExit }: FlashcardReviewProps) {
+const RATINGS = [
+  ['Again', 'border-red-200 text-red-600 hover:bg-red-50'],
+  ['Hard', 'border-amber-200 text-amber-700 hover:bg-amber-50'],
+  ['Good', 'border-green-200 text-green-600 hover:bg-green-50'],
+  ['Easy', 'border-sky-200 text-sky-700 hover:bg-sky-50'],
+]
+
+export function FlashcardReview({ cards, onRate, onExit }: FlashcardReviewProps) {
   const shuffled = useMemo(() => shuffle(cards), [cards])
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
@@ -38,12 +45,12 @@ export function FlashcardReview({ cards, onMark, onExit }: FlashcardReviewProps)
   const knownCount = Object.values(results).filter(Boolean).length
   const unknownCount = Object.values(results).filter(v => !v).length
 
-  const handleMark = async (known: boolean) => {
+  const handleRate = async (rating: number) => {
     if (!current || marking) return
     setMarking(true)
     try {
-      await onMark(current.id, known)
-      setResults(prev => ({ ...prev, [current.id]: known }))
+      await onRate(current.id, rating)
+      setResults(prev => ({ ...prev, [current.id]: rating > 1 }))
       setFlipped(false)
       setIndex(i => i + 1)
     } finally {
@@ -76,7 +83,7 @@ export function FlashcardReview({ cards, onMark, onExit }: FlashcardReviewProps)
           </div>
           <div>
             <p className="text-3xl font-bold text-red-500">{unknownCount}</p>
-            <p className="text-sm text-stone-500">Still learning</p>
+            <p className="text-sm text-stone-500">Missed</p>
           </div>
         </div>
         <p className="text-stone-500 mb-6">
@@ -153,21 +160,17 @@ export function FlashcardReview({ cards, onMark, onExit }: FlashcardReviewProps)
         </div>
       </div>
 
-      <div className="flex justify-center gap-4">
-        <button
-          onClick={() => handleMark(false)}
-          disabled={marking}
-          className="flex-1 max-w-[160px] py-3 px-6 rounded-xl border-2 border-red-200 text-red-600 font-medium hover:bg-red-50 disabled:opacity-50 transition-colors"
-        >
-          Don&apos;t know
-        </button>
-        <button
-          onClick={() => handleMark(true)}
-          disabled={marking}
-          className="flex-1 max-w-[160px] py-3 px-6 rounded-xl border-2 border-green-200 text-green-600 font-medium hover:bg-green-50 disabled:opacity-50 transition-colors"
-        >
-          Know it
-        </button>
+      <div className="grid grid-cols-4 gap-2">
+        {RATINGS.map(([label, style], i) => (
+          <button
+            key={label}
+            onClick={() => handleRate(i + 1)}
+            disabled={marking}
+            className={`py-3 rounded-xl border-2 font-medium disabled:opacity-50 transition-colors ${style}`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       {/* Progress bar */}

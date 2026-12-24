@@ -3,6 +3,11 @@ import { hash } from 'bcryptjs'
 import { prisma } from '@/lib/prisma'
 
 export async function POST(request: NextRequest) {
+  // Sign-up is closed unless explicitly opened; sign in with Pocket ID instead
+  if (process.env.ALLOW_SIGNUP !== 'true') {
+    return NextResponse.json({ error: 'Sign-up is closed' }, { status: 403 })
+  }
+
   const body = await request.json()
   const { email, password, name } = body
 

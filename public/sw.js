@@ -1,10 +1,11 @@
-const CACHE_NAME = 'koine-lexicon-v1'
+const CACHE_NAME = 'koine-lexicon-v2'
 
 const PRECACHE_URLS = [
   '/',
   '/flashcards',
+  '/vocab',
+  '/stats',
   '/auth/signin',
-  '/auth/signup',
 ]
 
 self.addEventListener('install', (event) => {
@@ -36,13 +37,18 @@ self.addEventListener('fetch', (event) => {
   // Skip non-GET requests
   if (request.method !== 'GET') return
 
-  // API requests: network-first (try network, fall back to cache)
-  if (url.pathname.startsWith('/api/')) {
+  // Never cache personal data or sign-in: API, MCP and OAuth metadata go straight to the network
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/mcp') || url.pathname.startsWith('/.well-known/')) return
+
+  // Pages: network-first so a new deploy shows up at once; cache is the offline fallback
+  if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+          if (response.ok && !response.redirected) {
+            const clone = response.clone()
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+          }
           return response
         })
         .catch(() => caches.match(request))
@@ -50,7 +56,7 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Static assets and pages: cache-first
+  // Static assets: cache-first
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) {

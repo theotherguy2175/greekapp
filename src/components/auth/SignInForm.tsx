@@ -1,9 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-import { signIn } from 'next-auth/react'
+import { useEffect, useState } from 'react'
+import { getProviders, signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 
 export function SignInForm() {
   const router = useRouter()
@@ -11,6 +10,15 @@ export function SignInForm() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [pocketId, setPocketId] = useState(false)
+
+  useEffect(() => {
+    getProviders().then(p => setPocketId(!!p?.['pocket-id']))
+    // next-auth sends failed Pocket ID sign-ins back here with ?error=
+    if (new URLSearchParams(window.location.search).has('error')) {
+      queueMicrotask(() => setError('Sign in failed, or this account is not allowed'))
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -77,12 +85,15 @@ export function SignInForm() {
         {loading ? 'Signing in...' : 'Sign in'}
       </button>
 
-      <p className="text-center text-sm text-stone-500">
-        Don&apos;t have an account?{' '}
-        <Link href="/auth/signup" className="text-amber-700 hover:text-amber-800 font-medium">
-          Sign up
-        </Link>
-      </p>
+      {pocketId && (
+        <button
+          type="button"
+          onClick={() => signIn('pocket-id', { callbackUrl: '/' })}
+          className="w-full py-2.5 px-4 rounded-lg border border-amber-700 text-amber-700 font-medium hover:bg-amber-50 transition-colors"
+        >
+          Sign in with Pocket ID
+        </button>
+      )}
     </form>
   )
 }

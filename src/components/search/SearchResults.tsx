@@ -67,6 +67,8 @@ export function SearchResults({
           entry={result.entry}
           matchType={result.matchType}
           form={result.form}
+          spelling={result.spelling}
+          typed={query.trim()}
           isBookmarked={isBookmarked(result.entry.strongsId)}
           onToggleBookmark={() =>
             onToggleBookmark({

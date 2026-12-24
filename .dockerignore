@@ -3,6 +3,8 @@ node_modules
 .git
 .gitignore
 .env.local
+dev.db
+tests
 prisma/dev.db
 prisma/dev.db-journal
 *.md

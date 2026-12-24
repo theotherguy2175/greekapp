@@ -51,3 +51,18 @@ export type User = Prisma.UserModel
  * 
  */
 export type Flashcard = Prisma.FlashcardModel
+/**
+ * Model VocabStatus
+ * 
+ */
+export type VocabStatus = Prisma.VocabStatusModel
+/**
+ * Model StatusEvent
+ * 
+ */
+export type StatusEvent = Prisma.StatusEventModel
+/**
+ * Model ReviewLog
+ * 
+ */
+export type ReviewLog = Prisma.ReviewLogModel

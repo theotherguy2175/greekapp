@@ -12,9 +12,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Generate Prisma client and create the database schema
-ENV DATABASE_URL="file:./seed.db"
-RUN npx prisma generate && npx prisma db push
+# Generate the Prisma client (the database itself is created at startup by migrate.mjs)
+ENV DATABASE_URL="file:./build.db"
+RUN npx prisma generate
 
 # Build Next.js
 RUN npm run build
@@ -36,8 +36,9 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 
-# Copy the seed database (empty schema, used to initialize new volumes)
-COPY --from=builder /app/seed.db ./seed.db
+# Schema migrations, applied by the entrypoint. Outside /app/data, which the volume mounts over.
+COPY --from=builder /app/scripts/migrate.mjs ./migrate.mjs
+COPY --from=builder /app/prisma/migrations ./prisma/migrations
 
 # Copy lexicon data
 COPY --from=builder /app/data ./data

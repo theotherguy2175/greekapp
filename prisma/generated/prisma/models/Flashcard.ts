@@ -28,10 +28,24 @@ export type AggregateFlashcard = {
 
 export type FlashcardAvgAggregateOutputType = {
   reviewCount: number | null
+  stability: number | null
+  difficulty: number | null
+  scheduledDays: number | null
+  learningSteps: number | null
+  reps: number | null
+  lapses: number | null
+  state: number | null
 }
 
 export type FlashcardSumAggregateOutputType = {
   reviewCount: number | null
+  stability: number | null
+  difficulty: number | null
+  scheduledDays: number | null
+  learningSteps: number | null
+  reps: number | null
+  lapses: number | null
+  state: number | null
 }
 
 export type FlashcardMinAggregateOutputType = {
@@ -44,6 +58,15 @@ export type FlashcardMinAggregateOutputType = {
   known: boolean | null
   reviewCount: number | null
   lastReviewed: Date | null
+  lemma: string | null
+  due: Date | null
+  stability: number | null
+  difficulty: number | null
+  scheduledDays: number | null
+  learningSteps: number | null
+  reps: number | null
+  lapses: number | null
+  state: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +81,15 @@ export type FlashcardMaxAggregateOutputType = {
   known: boolean | null
   reviewCount: number | null
   lastReviewed: Date | null
+  lemma: string | null
+  due: Date | null
+  stability: number | null
+  difficulty: number | null
+  scheduledDays: number | null
+  learningSteps: number | null
+  reps: number | null
+  lapses: number | null
+  state: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +104,15 @@ export type FlashcardCountAggregateOutputType = {
   known: number
   reviewCount: number
   lastReviewed: number
+  lemma: number
+  due: number
+  stability: number
+  difficulty: number
+  scheduledDays: number
+  learningSteps: number
+  reps: number
+  lapses: number
+  state: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -80,10 +121,24 @@ export type FlashcardCountAggregateOutputType = {
 
 export type FlashcardAvgAggregateInputType = {
   reviewCount?: true
+  stability?: true
+  difficulty?: true
+  scheduledDays?: true
+  learningSteps?: true
+  reps?: true
+  lapses?: true
+  state?: true
 }
 
 export type FlashcardSumAggregateInputType = {
   reviewCount?: true
+  stability?: true
+  difficulty?: true
+  scheduledDays?: true
+  learningSteps?: true
+  reps?: true
+  lapses?: true
+  state?: true
 }
 
 export type FlashcardMinAggregateInputType = {
@@ -96,6 +151,15 @@ export type FlashcardMinAggregateInputType = {
   known?: true
   reviewCount?: true
   lastReviewed?: true
+  lemma?: true
+  due?: true
+  stability?: true
+  difficulty?: true
+  scheduledDays?: true
+  learningSteps?: true
+  reps?: true
+  lapses?: true
+  state?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +174,15 @@ export type FlashcardMaxAggregateInputType = {
   known?: true
   reviewCount?: true
   lastReviewed?: true
+  lemma?: true
+  due?: true
+  stability?: true
+  difficulty?: true
+  scheduledDays?: true
+  learningSteps?: true
+  reps?: true
+  lapses?: true
+  state?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +197,15 @@ export type FlashcardCountAggregateInputType = {
   known?: true
   reviewCount?: true
   lastReviewed?: true
+  lemma?: true
+  due?: true
+  stability?: true
+  difficulty?: true
+  scheduledDays?: true
+  learningSteps?: true
+  reps?: true
+  lapses?: true
+  state?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -225,6 +307,15 @@ export type FlashcardGroupByOutputType = {
   known: boolean
   reviewCount: number
   lastReviewed: Date | null
+  lemma: string | null
+  due: Date | null
+  stability: number
+  difficulty: number
+  scheduledDays: number
+  learningSteps: number
+  reps: number
+  lapses: number
+  state: number
   createdAt: Date
   updatedAt: Date
   _count: FlashcardCountAggregateOutputType | null
@@ -262,6 +353,15 @@ export type FlashcardWhereInput = {
   known?: Prisma.BoolFilter<"Flashcard"> | boolean
   reviewCount?: Prisma.IntFilter<"Flashcard"> | number
   lastReviewed?: Prisma.DateTimeNullableFilter<"Flashcard"> | Date | string | null
+  lemma?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  due?: Prisma.DateTimeNullableFilter<"Flashcard"> | Date | string | null
+  stability?: Prisma.FloatFilter<"Flashcard"> | number
+  difficulty?: Prisma.FloatFilter<"Flashcard"> | number
+  scheduledDays?: Prisma.IntFilter<"Flashcard"> | number
+  learningSteps?: Prisma.IntFilter<"Flashcard"> | number
+  reps?: Prisma.IntFilter<"Flashcard"> | number
+  lapses?: Prisma.IntFilter<"Flashcard"> | number
+  state?: Prisma.IntFilter<"Flashcard"> | number
   createdAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -277,6 +377,15 @@ export type FlashcardOrderByWithRelationInput = {
   known?: Prisma.SortOrder
   reviewCount?: Prisma.SortOrder
   lastReviewed?: Prisma.SortOrderInput | Prisma.SortOrder
+  lemma?: Prisma.SortOrderInput | Prisma.SortOrder
+  due?: Prisma.SortOrderInput | Prisma.SortOrder
+  stability?: Prisma.SortOrder
+  difficulty?: Prisma.SortOrder
+  scheduledDays?: Prisma.SortOrder
+  learningSteps?: Prisma.SortOrder
+  reps?: Prisma.SortOrder
+  lapses?: Prisma.SortOrder
+  state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -296,6 +405,15 @@ export type FlashcardWhereUniqueInput = Prisma.AtLeast<{
   known?: Prisma.BoolFilter<"Flashcard"> | boolean
   reviewCount?: Prisma.IntFilter<"Flashcard"> | number
   lastReviewed?: Prisma.DateTimeNullableFilter<"Flashcard"> | Date | string | null
+  lemma?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  due?: Prisma.DateTimeNullableFilter<"Flashcard"> | Date | string | null
+  stability?: Prisma.FloatFilter<"Flashcard"> | number
+  difficulty?: Prisma.FloatFilter<"Flashcard"> | number
+  scheduledDays?: Prisma.IntFilter<"Flashcard"> | number
+  learningSteps?: Prisma.IntFilter<"Flashcard"> | number
+  reps?: Prisma.IntFilter<"Flashcard"> | number
+  lapses?: Prisma.IntFilter<"Flashcard"> | number
+  state?: Prisma.IntFilter<"Flashcard"> | number
   createdAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -311,6 +429,15 @@ export type FlashcardOrderByWithAggregationInput = {
   known?: Prisma.SortOrder
   reviewCount?: Prisma.SortOrder
   lastReviewed?: Prisma.SortOrderInput | Prisma.SortOrder
+  lemma?: Prisma.SortOrderInput | Prisma.SortOrder
+  due?: Prisma.SortOrderInput | Prisma.SortOrder
+  stability?: Prisma.SortOrder
+  difficulty?: Prisma.SortOrder
+  scheduledDays?: Prisma.SortOrder
+  learningSteps?: Prisma.SortOrder
+  reps?: Prisma.SortOrder
+  lapses?: Prisma.SortOrder
+  state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FlashcardCountOrderByAggregateInput
@@ -333,6 +460,15 @@ export type FlashcardScalarWhereWithAggregatesInput = {
   known?: Prisma.BoolWithAggregatesFilter<"Flashcard"> | boolean
   reviewCount?: Prisma.IntWithAggregatesFilter<"Flashcard"> | number
   lastReviewed?: Prisma.DateTimeNullableWithAggregatesFilter<"Flashcard"> | Date | string | null
+  lemma?: Prisma.StringNullableWithAggregatesFilter<"Flashcard"> | string | null
+  due?: Prisma.DateTimeNullableWithAggregatesFilter<"Flashcard"> | Date | string | null
+  stability?: Prisma.FloatWithAggregatesFilter<"Flashcard"> | number
+  difficulty?: Prisma.FloatWithAggregatesFilter<"Flashcard"> | number
+  scheduledDays?: Prisma.IntWithAggregatesFilter<"Flashcard"> | number
+  learningSteps?: Prisma.IntWithAggregatesFilter<"Flashcard"> | number
+  reps?: Prisma.IntWithAggregatesFilter<"Flashcard"> | number
+  lapses?: Prisma.IntWithAggregatesFilter<"Flashcard"> | number
+  state?: Prisma.IntWithAggregatesFilter<"Flashcard"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Flashcard"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Flashcard"> | Date | string
 }
@@ -346,6 +482,15 @@ export type FlashcardCreateInput = {
   known?: boolean
   reviewCount?: number
   lastReviewed?: Date | string | null
+  lemma?: string | null
+  due?: Date | string | null
+  stability?: number
+  difficulty?: number
+  scheduledDays?: number
+  learningSteps?: number
+  reps?: number
+  lapses?: number
+  state?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFlashcardsInput
@@ -361,6 +506,15 @@ export type FlashcardUncheckedCreateInput = {
   known?: boolean
   reviewCount?: number
   lastReviewed?: Date | string | null
+  lemma?: string | null
+  due?: Date | string | null
+  stability?: number
+  difficulty?: number
+  scheduledDays?: number
+  learningSteps?: number
+  reps?: number
+  lapses?: number
+  state?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -374,6 +528,15 @@ export type FlashcardUpdateInput = {
   known?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastReviewed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lemma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  due?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stability?: Prisma.FloatFieldUpdateOperationsInput | number
+  difficulty?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledDays?: Prisma.IntFieldUpdateOperationsInput | number
+  learningSteps?: Prisma.IntFieldUpdateOperationsInput | number
+  reps?: Prisma.IntFieldUpdateOperationsInput | number
+  lapses?: Prisma.IntFieldUpdateOperationsInput | number
+  state?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFlashcardsNestedInput
@@ -389,6 +552,15 @@ export type FlashcardUncheckedUpdateInput = {
   known?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastReviewed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lemma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  due?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stability?: Prisma.FloatFieldUpdateOperationsInput | number
+  difficulty?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledDays?: Prisma.IntFieldUpdateOperationsInput | number
+  learningSteps?: Prisma.IntFieldUpdateOperationsInput | number
+  reps?: Prisma.IntFieldUpdateOperationsInput | number
+  lapses?: Prisma.IntFieldUpdateOperationsInput | number
+  state?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -403,6 +575,15 @@ export type FlashcardCreateManyInput = {
   known?: boolean
   reviewCount?: number
   lastReviewed?: Date | string | null
+  lemma?: string | null
+  due?: Date | string | null
+  stability?: number
+  difficulty?: number
+  scheduledDays?: number
+  learningSteps?: number
+  reps?: number
+  lapses?: number
+  state?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -416,6 +597,15 @@ export type FlashcardUpdateManyMutationInput = {
   known?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastReviewed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lemma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  due?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stability?: Prisma.FloatFieldUpdateOperationsInput | number
+  difficulty?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledDays?: Prisma.IntFieldUpdateOperationsInput | number
+  learningSteps?: Prisma.IntFieldUpdateOperationsInput | number
+  reps?: Prisma.IntFieldUpdateOperationsInput | number
+  lapses?: Prisma.IntFieldUpdateOperationsInput | number
+  state?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -430,6 +620,15 @@ export type FlashcardUncheckedUpdateManyInput = {
   known?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastReviewed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lemma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  due?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stability?: Prisma.FloatFieldUpdateOperationsInput | number
+  difficulty?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledDays?: Prisma.IntFieldUpdateOperationsInput | number
+  learningSteps?: Prisma.IntFieldUpdateOperationsInput | number
+  reps?: Prisma.IntFieldUpdateOperationsInput | number
+  lapses?: Prisma.IntFieldUpdateOperationsInput | number
+  state?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -459,12 +658,28 @@ export type FlashcardCountOrderByAggregateInput = {
   known?: Prisma.SortOrder
   reviewCount?: Prisma.SortOrder
   lastReviewed?: Prisma.SortOrder
+  lemma?: Prisma.SortOrder
+  due?: Prisma.SortOrder
+  stability?: Prisma.SortOrder
+  difficulty?: Prisma.SortOrder
+  scheduledDays?: Prisma.SortOrder
+  learningSteps?: Prisma.SortOrder
+  reps?: Prisma.SortOrder
+  lapses?: Prisma.SortOrder
+  state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FlashcardAvgOrderByAggregateInput = {
   reviewCount?: Prisma.SortOrder
+  stability?: Prisma.SortOrder
+  difficulty?: Prisma.SortOrder
+  scheduledDays?: Prisma.SortOrder
+  learningSteps?: Prisma.SortOrder
+  reps?: Prisma.SortOrder
+  lapses?: Prisma.SortOrder
+  state?: Prisma.SortOrder
 }
 
 export type FlashcardMaxOrderByAggregateInput = {
@@ -477,6 +692,15 @@ export type FlashcardMaxOrderByAggregateInput = {
   known?: Prisma.SortOrder
   reviewCount?: Prisma.SortOrder
   lastReviewed?: Prisma.SortOrder
+  lemma?: Prisma.SortOrder
+  due?: Prisma.SortOrder
+  stability?: Prisma.SortOrder
+  difficulty?: Prisma.SortOrder
+  scheduledDays?: Prisma.SortOrder
+  learningSteps?: Prisma.SortOrder
+  reps?: Prisma.SortOrder
+  lapses?: Prisma.SortOrder
+  state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -491,12 +715,28 @@ export type FlashcardMinOrderByAggregateInput = {
   known?: Prisma.SortOrder
   reviewCount?: Prisma.SortOrder
   lastReviewed?: Prisma.SortOrder
+  lemma?: Prisma.SortOrder
+  due?: Prisma.SortOrder
+  stability?: Prisma.SortOrder
+  difficulty?: Prisma.SortOrder
+  scheduledDays?: Prisma.SortOrder
+  learningSteps?: Prisma.SortOrder
+  reps?: Prisma.SortOrder
+  lapses?: Prisma.SortOrder
+  state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FlashcardSumOrderByAggregateInput = {
   reviewCount?: Prisma.SortOrder
+  stability?: Prisma.SortOrder
+  difficulty?: Prisma.SortOrder
+  scheduledDays?: Prisma.SortOrder
+  learningSteps?: Prisma.SortOrder
+  reps?: Prisma.SortOrder
+  lapses?: Prisma.SortOrder
+  state?: Prisma.SortOrder
 }
 
 export type FlashcardCreateNestedManyWithoutUserInput = {
@@ -557,6 +797,14 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type FloatFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type FlashcardCreateWithoutUserInput = {
   id?: string
   front: string
@@ -566,6 +814,15 @@ export type FlashcardCreateWithoutUserInput = {
   known?: boolean
   reviewCount?: number
   lastReviewed?: Date | string | null
+  lemma?: string | null
+  due?: Date | string | null
+  stability?: number
+  difficulty?: number
+  scheduledDays?: number
+  learningSteps?: number
+  reps?: number
+  lapses?: number
+  state?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -579,6 +836,15 @@ export type FlashcardUncheckedCreateWithoutUserInput = {
   known?: boolean
   reviewCount?: number
   lastReviewed?: Date | string | null
+  lemma?: string | null
+  due?: Date | string | null
+  stability?: number
+  difficulty?: number
+  scheduledDays?: number
+  learningSteps?: number
+  reps?: number
+  lapses?: number
+  state?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -621,6 +887,15 @@ export type FlashcardScalarWhereInput = {
   known?: Prisma.BoolFilter<"Flashcard"> | boolean
   reviewCount?: Prisma.IntFilter<"Flashcard"> | number
   lastReviewed?: Prisma.DateTimeNullableFilter<"Flashcard"> | Date | string | null
+  lemma?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  due?: Prisma.DateTimeNullableFilter<"Flashcard"> | Date | string | null
+  stability?: Prisma.FloatFilter<"Flashcard"> | number
+  difficulty?: Prisma.FloatFilter<"Flashcard"> | number
+  scheduledDays?: Prisma.IntFilter<"Flashcard"> | number
+  learningSteps?: Prisma.IntFilter<"Flashcard"> | number
+  reps?: Prisma.IntFilter<"Flashcard"> | number
+  lapses?: Prisma.IntFilter<"Flashcard"> | number
+  state?: Prisma.IntFilter<"Flashcard"> | number
   createdAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
 }
@@ -634,6 +909,15 @@ export type FlashcardCreateManyUserInput = {
   known?: boolean
   reviewCount?: number
   lastReviewed?: Date | string | null
+  lemma?: string | null
+  due?: Date | string | null
+  stability?: number
+  difficulty?: number
+  scheduledDays?: number
+  learningSteps?: number
+  reps?: number
+  lapses?: number
+  state?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -647,6 +931,15 @@ export type FlashcardUpdateWithoutUserInput = {
   known?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastReviewed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lemma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  due?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stability?: Prisma.FloatFieldUpdateOperationsInput | number
+  difficulty?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledDays?: Prisma.IntFieldUpdateOperationsInput | number
+  learningSteps?: Prisma.IntFieldUpdateOperationsInput | number
+  reps?: Prisma.IntFieldUpdateOperationsInput | number
+  lapses?: Prisma.IntFieldUpdateOperationsInput | number
+  state?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -660,6 +953,15 @@ export type FlashcardUncheckedUpdateWithoutUserInput = {
   known?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastReviewed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lemma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  due?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stability?: Prisma.FloatFieldUpdateOperationsInput | number
+  difficulty?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledDays?: Prisma.IntFieldUpdateOperationsInput | number
+  learningSteps?: Prisma.IntFieldUpdateOperationsInput | number
+  reps?: Prisma.IntFieldUpdateOperationsInput | number
+  lapses?: Prisma.IntFieldUpdateOperationsInput | number
+  state?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -673,6 +975,15 @@ export type FlashcardUncheckedUpdateManyWithoutUserInput = {
   known?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastReviewed?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lemma?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  due?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stability?: Prisma.FloatFieldUpdateOperationsInput | number
+  difficulty?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledDays?: Prisma.IntFieldUpdateOperationsInput | number
+  learningSteps?: Prisma.IntFieldUpdateOperationsInput | number
+  reps?: Prisma.IntFieldUpdateOperationsInput | number
+  lapses?: Prisma.IntFieldUpdateOperationsInput | number
+  state?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -689,6 +1000,15 @@ export type FlashcardSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   known?: boolean
   reviewCount?: boolean
   lastReviewed?: boolean
+  lemma?: boolean
+  due?: boolean
+  stability?: boolean
+  difficulty?: boolean
+  scheduledDays?: boolean
+  learningSteps?: boolean
+  reps?: boolean
+  lapses?: boolean
+  state?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -704,6 +1024,15 @@ export type FlashcardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   known?: boolean
   reviewCount?: boolean
   lastReviewed?: boolean
+  lemma?: boolean
+  due?: boolean
+  stability?: boolean
+  difficulty?: boolean
+  scheduledDays?: boolean
+  learningSteps?: boolean
+  reps?: boolean
+  lapses?: boolean
+  state?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -719,6 +1048,15 @@ export type FlashcardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   known?: boolean
   reviewCount?: boolean
   lastReviewed?: boolean
+  lemma?: boolean
+  due?: boolean
+  stability?: boolean
+  difficulty?: boolean
+  scheduledDays?: boolean
+  learningSteps?: boolean
+  reps?: boolean
+  lapses?: boolean
+  state?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -734,11 +1072,20 @@ export type FlashcardSelectScalar = {
   known?: boolean
   reviewCount?: boolean
   lastReviewed?: boolean
+  lemma?: boolean
+  due?: boolean
+  stability?: boolean
+  difficulty?: boolean
+  scheduledDays?: boolean
+  learningSteps?: boolean
+  reps?: boolean
+  lapses?: boolean
+  state?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FlashcardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "front" | "back" | "strongsId" | "greekWord" | "known" | "reviewCount" | "lastReviewed" | "createdAt" | "updatedAt", ExtArgs["result"]["flashcard"]>
+export type FlashcardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "front" | "back" | "strongsId" | "greekWord" | "known" | "reviewCount" | "lastReviewed" | "lemma" | "due" | "stability" | "difficulty" | "scheduledDays" | "learningSteps" | "reps" | "lapses" | "state" | "createdAt" | "updatedAt", ExtArgs["result"]["flashcard"]>
 export type FlashcardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -764,6 +1111,15 @@ export type $FlashcardPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     known: boolean
     reviewCount: number
     lastReviewed: Date | null
+    lemma: string | null
+    due: Date | null
+    stability: number
+    difficulty: number
+    scheduledDays: number
+    learningSteps: number
+    reps: number
+    lapses: number
+    state: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["flashcard"]>
@@ -1199,6 +1555,15 @@ export interface FlashcardFieldRefs {
   readonly known: Prisma.FieldRef<"Flashcard", 'Boolean'>
   readonly reviewCount: Prisma.FieldRef<"Flashcard", 'Int'>
   readonly lastReviewed: Prisma.FieldRef<"Flashcard", 'DateTime'>
+  readonly lemma: Prisma.FieldRef<"Flashcard", 'String'>
+  readonly due: Prisma.FieldRef<"Flashcard", 'DateTime'>
+  readonly stability: Prisma.FieldRef<"Flashcard", 'Float'>
+  readonly difficulty: Prisma.FieldRef<"Flashcard", 'Float'>
+  readonly scheduledDays: Prisma.FieldRef<"Flashcard", 'Int'>
+  readonly learningSteps: Prisma.FieldRef<"Flashcard", 'Int'>
+  readonly reps: Prisma.FieldRef<"Flashcard", 'Int'>
+  readonly lapses: Prisma.FieldRef<"Flashcard", 'Int'>
+  readonly state: Prisma.FieldRef<"Flashcard", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Flashcard", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Flashcard", 'DateTime'>
 }

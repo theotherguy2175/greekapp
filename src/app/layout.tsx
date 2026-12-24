@@ -66,7 +66,9 @@ export default function RootLayout({
               <a href="https://stepbible.github.io/STEPBible-Data/" className="underline">
                 STEPBible.org
               </a>{" "}
-              and Tyndale House (CC BY 4.0)
+              and Tyndale House (CC BY 4.0). Vocabulary counts from{" "}
+              <a href="https://github.com/morphgnt/sblgnt" className="underline">MorphGNT</a> (CC BY-SA 3.0) and the{" "}
+              <a href="https://github.com/Faithlife/SBLGNT" className="underline">SBLGNT</a> (CC BY 4.0)
             </footer>
           </ClientOnly>
         </Providers>

@@ -11,6 +11,7 @@ interface Flashcard {
   known: boolean
   reviewCount: number
   lastReviewed: string | null
+  due: string | null
   createdAt: string
 }
 
@@ -88,6 +89,17 @@ export function useFlashcards() {
     return result.card
   }, [])
 
+  const reviewCard = useCallback(async (id: string, rating: number) => {
+    const res = await fetch(`/api/flashcards/${id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rating }),
+    })
+    if (!res.ok) throw new Error('Failed to save the review')
+    const { card } = await res.json()
+    setCards(prev => prev.map(c => c.id === id ? card : c))
+  }, [])
+
   const deleteCard = useCallback(async (id: string) => {
     const card = cards.find(c => c.id === id)
     const res = await fetch(`/api/flashcards/${id}`, { method: 'DELETE' })
@@ -129,6 +141,7 @@ export function useFlashcards() {
     createCard,
     updateCard,
     deleteCard,
+    reviewCard,
     toggleBookmark,
     isBookmarked,
   }
