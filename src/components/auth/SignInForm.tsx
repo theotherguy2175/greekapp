@@ -11,9 +11,13 @@ export function SignInForm() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [pocketId, setPocketId] = useState(false)
+  const [demo, setDemo] = useState(false)
 
   useEffect(() => {
-    getProviders().then(p => setPocketId(!!p?.['pocket-id']))
+    getProviders().then(p => {
+      setPocketId(!!p?.['pocket-id'])
+      setDemo(!!p?.demo)
+    })
     // next-auth sends failed Pocket ID sign-ins back here with ?error=
     if (new URLSearchParams(window.location.search).has('error')) {
       queueMicrotask(() => setError('Sign in failed, or this account is not allowed'))
@@ -43,6 +47,16 @@ export function SignInForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {demo && (
+        <button
+          type="button"
+          onClick={() => signIn('demo', { callbackUrl: '/' })}
+          className="w-full py-2.5 px-4 rounded-lg bg-stone-800 text-white font-medium hover:bg-stone-900 transition-colors"
+        >
+          Sign in as demo (local testing)
+        </button>
+      )}
+
       {error && (
         <div className="p-3 rounded-lg bg-red-50 text-red-700 text-sm">
           {error}

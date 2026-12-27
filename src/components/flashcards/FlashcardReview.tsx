@@ -121,7 +121,9 @@ export function FlashcardReview({ cards, onRate, onExit }: FlashcardReviewProps)
           className="w-full max-w-sm cursor-pointer"
           style={{ perspective: '1000px' }}
         >
+          {/* Keyed by card so the next one mounts front side up: animating back would show its answer */}
           <div
+            key={current?.id}
             className="relative w-full transition-transform duration-500"
             style={{
               transformStyle: 'preserve-3d',

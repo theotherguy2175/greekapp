@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { clsx } from 'clsx'
+import { STATUS_COLORS } from './colors'
 
 type Status = 'known' | 'learning' | 'review' | 'unseen'
 interface Word {
@@ -14,12 +15,6 @@ interface Word {
 
 const STATUSES: Status[] = ['known', 'learning', 'review', 'unseen']
 const PAGE = 50
-const COLORS: Record<Status, string> = {
-  known: 'bg-green-100 text-green-800',
-  learning: 'bg-amber-100 text-amber-800',
-  review: 'bg-red-100 text-red-700',
-  unseen: 'bg-stone-100 text-stone-500',
-}
 
 export function Vocabulary() {
   const [filter, setFilter] = useState<Status | ''>('')
@@ -87,7 +82,7 @@ export function Vocabulary() {
               value={w.status}
               onChange={e => change(w.lemma, e.target.value as Status)}
               aria-label={`Status of ${w.lemma}`}
-              className={clsx('text-sm rounded-lg px-2 py-1 capitalize', COLORS[w.status])}
+              className={clsx('text-sm rounded-lg px-2 py-1 capitalize', STATUS_COLORS[w.status])}
             >
               {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>

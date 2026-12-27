@@ -62,13 +62,14 @@ export default function RootLayout({
               {children}
             </main>
             <footer className="px-4 py-6 text-center text-xs text-stone-400">
-              Word forms and grammar from{" "}
+              Word forms, grammar and word-by-word English from{" "}
               <a href="https://stepbible.github.io/STEPBible-Data/" className="underline">
                 STEPBible.org
               </a>{" "}
               and Tyndale House (CC BY 4.0). Vocabulary counts from{" "}
               <a href="https://github.com/morphgnt/sblgnt" className="underline">MorphGNT</a> (CC BY-SA 3.0) and the{" "}
-              <a href="https://github.com/Faithlife/SBLGNT" className="underline">SBLGNT</a> (CC BY 4.0)
+              <a href="https://github.com/Faithlife/SBLGNT" className="underline">SBLGNT</a> (CC BY 4.0). English:
+              Berean Literal Bible and American Standard Version (public domain).
             </footer>
           </ClientOnly>
         </Providers>
