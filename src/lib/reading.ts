@@ -1,6 +1,6 @@
 // Finds New Testament verses that suit what the user knows (data/verses.json)
-import fs from 'node:fs'
-import path from 'node:path'
+// Imported, not read from disk: in production a volume is mounted over /app/data and hides that directory
+import verseData from '../../data/verses.json'
 import { LEMMAS, getLemma, romanize } from './lemmas'
 import { describeTag } from './parsing'
 import { statusMap, Status } from './vocab'
@@ -9,9 +9,7 @@ type Word = [text: string, lemma: number, tag: string, english: string]
 type Verse = [book: number, chapter: number, verse: number, words: Word[], blb: string, asv: string]
 
 type Corpus = { books: string[]; verses: Verse[] }
-let cache: Corpus | undefined
-const corpus = (): Corpus =>
-  (cache ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'verses.json'), 'utf-8')))
+const corpus = () => verseData as unknown as Corpus
 
 export const books = () => corpus().books
 

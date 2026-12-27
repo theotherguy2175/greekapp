@@ -19,6 +19,8 @@ Next.js + Prisma (SQLite) NT Greek dictionary with flash cards. Live: https://ko
 - `data/verses.json`: NT verses with tagged words and BLB + ASV English, built by `scripts/prepare-verses.ts`
   plus word-by-word English from TAGNT (run after prepare-lemmas; words index into lemmas.json). Reading suggestions: `src/lib/reading.ts`.
 - Local testing: `DEV_LOGIN=true` adds a no-password sign-in (`src/lib/devLogin.ts`). Keep both of its guards.
+- Production mounts a volume over `/app/data`: import data files, never read them from disk at runtime. To test a
+  container like production, mount the volume at `/app/data`, not `/app/data/db`.
 - `npm test` (vitest) and `npx tsc --noEmit` before pushing.
 - Vocabulary, cards (FSRS) and note import live in `src/lib/{vocab,cards,seed}.ts`; the web API and MCP (`/mcp`) both
   call these, so change behaviour there.
