@@ -68,7 +68,8 @@ export default function RootLayout({
               </a>{" "}
               and Tyndale House (CC BY 4.0). Vocabulary counts from{" "}
               <a href="https://github.com/morphgnt/sblgnt" className="underline">MorphGNT</a> (CC BY-SA 3.0) and the{" "}
-              <a href="https://github.com/Faithlife/SBLGNT" className="underline">SBLGNT</a> (CC BY 4.0)
+              <a href="https://github.com/Faithlife/SBLGNT" className="underline">SBLGNT</a> (CC BY 4.0). English:
+              Berean Literal Bible and American Standard Version (public domain).
             </footer>
           </ClientOnly>
         </Providers>

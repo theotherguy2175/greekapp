@@ -7,6 +7,7 @@ import { clsx } from 'clsx'
 
 const tabs = [
   { name: 'Dictionary', href: '/' },
+  { name: 'Read', href: '/read' },
   { name: 'Flash Cards', href: '/flashcards' },
   { name: 'Vocabulary', href: '/vocab' },
   { name: 'Progress', href: '/stats' },
@@ -48,7 +49,7 @@ export function Header() {
           </div>
         </div>
 
-        <nav className="flex gap-1 -mb-px overflow-x-auto whitespace-nowrap">
+        <nav className="flex justify-between sm:justify-start sm:gap-1 -mb-px overflow-x-auto whitespace-nowrap">
           {tabs.map(tab => {
             const isActive =
               tab.href === '/'
@@ -59,7 +60,7 @@ export function Header() {
                 key={tab.href}
                 href={tab.href}
                 className={clsx(
-                  'px-2 sm:px-4 py-2.5 text-sm font-medium border-b-2 transition-colors',
+                  'px-0.5 sm:px-4 py-2.5 text-sm font-medium border-b-2 transition-colors',
                   isActive
                     ? 'border-amber-700 text-amber-700'
                     : 'border-transparent text-stone-500 hover:text-stone-700 hover:border-stone-300'

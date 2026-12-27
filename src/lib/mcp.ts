@@ -3,6 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { createCard, deleteCard, listCards, reviewCard, updateCard } from './cards'
 import { resolveWord } from './lemmas'
+import { books, findVerse, FOCUSES, LEVELS, Level, readAround, suggestVerses } from './reading'
 import { importNote } from './seed'
 import { getHistory, getStats, getStatus, listVocabulary, setWords, STATUSES } from './vocab'
 
@@ -12,7 +13,8 @@ const INSTRUCTIONS = `Koine Greek study: New Testament vocabulary status, flashc
 Statuses: known (recalled unprompted), learning (taught, not yet recalled cold), review (missed or mixed up), unseen.
 Words are counted by lemma, so any inflected form (θεόν, "theon") counts once as θεός. Words may be Greek or
 transliterated (ē=η, ō=ω). After a tutoring session record results with set_word_status. This app is the
-master record of what the user knows.`
+master record of what the user knows. To practise reading, use suggest_verses (verses matched to what the user
+knows) and read_verses; show the Greek first and reveal the English only when asked.`
 
 const read = { readOnlyHint: true }
 
@@ -97,6 +99,47 @@ export function buildServer(userId: string) {
     description: 'Record a review: again (missed), hard, good or easy. Schedules the next one and updates word status.',
     inputSchema: { id: z.string(), rating: z.enum(['again', 'hard', 'good', 'easy']) },
   }, async a => reply(await reviewCard(userId, a.id, ['again', 'hard', 'good', 'easy'].indexOf(a.rating) + 1)))
+
+  // The website needs per-word detail; a chat only needs the verse and which words are not yet known
+  const brief = (v: Awaited<ReturnType<typeof readAround>>[number], translation: 'blb' | 'asv') => ({
+    ref: v.ref,
+    greek: v.words.map(w => w.text).join(' '),
+    transliteration: v.words.map(w => w.translit).join(' '),
+    english: v[translation],
+    notYetKnown: v.words.filter(w => w.status !== 'known')
+      .map(w => ({ word: w.text, lemma: w.lemma, gloss: w.gloss, parsing: w.parsing, status: w.status })),
+  })
+  const translation = z.enum(['blb', 'asv']).default('blb')
+
+  server.registerTool('suggest_verses', {
+    description: 'New Testament verses matched to the user. level is the share of words known: easy 90-100%, ' +
+      'comfortable 80-89%, stretch 70-79%, challenge 50-69%, any. focus limits to verses containing words being ' +
+      'studied, or the given words (lemmas). blb = Berean Literal Bible, asv = American Standard Version.',
+    inputSchema: {
+      level: z.enum(Object.keys(LEVELS) as [Level, ...Level[]]).default('comfortable'),
+      focus: z.enum(FOCUSES).default('none'),
+      words: z.array(z.string().max(100)).max(20).optional(),
+      count_studying: z.boolean().default(false),
+      book: z.string().max(30).optional().describe(`One of: ${books().join(', ')}`),
+      limit: z.number().int().min(1).max(20).default(5),
+      offset: z.number().int().min(0).default(0),
+      translation,
+    },
+    annotations: read,
+  }, async a => {
+    const words = a.words?.flatMap(w => resolveWord(w).slice(0, 1).map(l => l.lemma))
+    const r = await suggestVerses(userId, { ...a, words, countStudying: a.count_studying })
+    return reply({ total: r.total, verses: r.verses.map(v => ({ ...brief(v, a.translation), knownPercent: v.knownPercent })) })
+  })
+
+  server.registerTool('read_verses', {
+    description: 'A verse by reference (such as "John 3:16") with the verses around it.',
+    inputSchema: { reference: z.string().max(40), around: z.number().int().min(0).max(10).default(0), translation },
+    annotations: read,
+  }, async a => {
+    const verses = await readAround(userId, findVerse(a.reference), a.around)
+    return reply(verses.length ? verses.map(v => brief(v, a.translation)) : { error: 'No such New Testament verse' })
+  })
 
   return server
 }

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'koine-lexicon-v2'
+const CACHE_NAME = 'koine-lexicon-v3'
 
 const PRECACHE_URLS = [
   '/',
   '/flashcards',
   '/vocab',
+  '/read',
   '/stats',
   '/auth/signin',
 ]

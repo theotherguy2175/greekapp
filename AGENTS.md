@@ -16,6 +16,8 @@ Next.js + Prisma (SQLite) NT Greek dictionary with flash cards. Live: https://ko
   wording live there). Check a new rule against the text before claiming it.
 - `data/lemmas.json`: NT lemmas with counts and forms, built by `scripts/prepare-lemmas.ts` from MorphGNT (CC BY-SA 3.0,
   keep the credit). Words are counted by lemma, never by Strong's number (Strong's splits ἐγώ / μέ).
+- `data/verses.json`: NT verses with tagged words and BLB + ASV English, built by `scripts/prepare-verses.ts`
+  (run after prepare-lemmas; words index into lemmas.json). Reading suggestions: `src/lib/reading.ts`.
 - `npm test` (vitest) and `npx tsc --noEmit` before pushing.
 - Vocabulary, cards (FSRS) and note import live in `src/lib/{vocab,cards,seed}.ts`; the web API and MCP (`/mcp`) both
   call these, so change behaviour there.
