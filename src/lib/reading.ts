@@ -5,7 +5,7 @@ import { LEMMAS, getLemma, romanize } from './lemmas'
 import { describeTag } from './parsing'
 import { statusMap, Status } from './vocab'
 
-type Word = [text: string, lemma: number, tag: string]
+type Word = [text: string, lemma: number, tag: string, english: string]
 type Verse = [book: number, chapter: number, verse: number, words: Word[], blb: string, asv: string]
 
 type Corpus = { books: string[]; verses: Verse[] }
@@ -14,6 +14,14 @@ const corpus = (): Corpus =>
   (cache ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'verses.json'), 'utf-8')))
 
 export const books = () => corpus().books
+
+// Groups of books that can be chosen like a single book, as [first, last] positions in books()
+const SECTIONS: Record<string, [number, number]> = {
+  Gospels: [0, 3],
+  "Paul's letters": [5, 17],
+  'General letters': [18, 25],
+}
+export const sections = () => Object.keys(SECTIONS)
 
 // Bands of the share of a verse's words that are known, so each level offers different verses
 export const LEVELS = {
@@ -45,12 +53,13 @@ function render(index: number, statuses: Map<string, Status>) {
   return {
     index,
     ref: `${books[book]} ${chapter}:${verse}`,
-    words: words.map(([text, lemmaAt, tag]) => {
+    words: words.map(([text, lemmaAt, tag, english]) => {
       const { lemma, gloss, count, strongsId } = LEMMAS[lemmaAt]
       // Transliteration keeps the punctuation that follows the word
       const punctuation = text.match(/[.,;·:!?)\]»”"]+$/)?.[0] ?? ''
       return {
         text,
+        english,
         translit: romanize(text) + punctuation.replace('·', ':').replace(';', '?'),
         lemma,
         gloss,
@@ -82,11 +91,12 @@ export async function suggestVerses(userId: string, options: SuggestOptions = {}
   }
   const [min, max] = LEVELS[level]
   const { books, verses } = corpus()
-  const bookAt = book ? books.indexOf(book) : -1
+  const at = book ? books.indexOf(book) : -1
+  const [first, last] = (book && SECTIONS[book]) || (at >= 0 ? [at, at] : [0, books.length - 1])
   const hits: { index: number; share: number; length: number; targets: number }[] = []
   for (let index = 0; index < verses.length; index++) {
     const [b, , , words] = verses[index]
-    if ((bookAt >= 0 && b !== bookAt) || words.length < MIN_WORDS) continue
+    if (b < first || b > last || words.length < MIN_WORDS) continue
     let knownCount = 0
     const found = new Set<string>()
     for (const [, lemmaAt] of words) {

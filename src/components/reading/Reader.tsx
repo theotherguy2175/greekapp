@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { clsx } from 'clsx'
+import { STATUS_COLORS } from '@/components/vocab/colors'
 
 type Status = 'known' | 'learning' | 'review' | 'unseen'
 interface Word {
   text: string
+  english: string
   translit: string
   lemma: string
   gloss: string
@@ -37,12 +39,6 @@ const FOCUS = [
   ['review', 'Review'],
   ['words', 'Words I pick'],
 ] as const
-const MARK: Record<Status, string> = {
-  known: '',
-  learning: 'bg-amber-100',
-  review: 'bg-red-100',
-  unseen: 'underline decoration-dotted decoration-stone-400 underline-offset-4',
-}
 const PAGE = 10
 const SETTINGS = 'koine-reading'
 const chip = (on: boolean) =>
@@ -66,6 +62,7 @@ export function Reader() {
   const [verses, setVerses] = useState<Verse[]>([])
   const [total, setTotal] = useState<number | null>(null)
   const [books, setBooks] = useState<string[]>([])
+  const [sections, setSections] = useState<string[]>([])
   const [error, setError] = useState('')
   // Statuses changed on this page, so every copy of a word updates without reshuffling the list
   const [changed, setChanged] = useState<Record<string, Status>>({})
@@ -92,6 +89,7 @@ export function Reader() {
     const data = await res.json()
     setError('')
     setBooks(data.books)
+    setSections(data.sections)
     setTotal(data.total)
     setVerses(old => (offset ? [...old, ...data.verses] : data.verses))
     if (!offset) setChanged({})
@@ -131,7 +129,12 @@ export function Reader() {
         <select value={book} onChange={e => update({ book: e.target.value })} aria-label="Book"
           className="rounded-lg border border-stone-300 bg-white px-2 py-1.5">
           <option value="">Whole New Testament</option>
-          {books.map(b => <option key={b}>{b}</option>)}
+          <optgroup label="Sections">
+            {sections.map(x => <option key={x}>{x}</option>)}
+          </optgroup>
+          <optgroup label="Books">
+            {books.map(b => <option key={b}>{b}</option>)}
+          </optgroup>
         </select>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={countStudying} onChange={e => update({ countStudying: e.target.checked })} />
@@ -173,10 +176,12 @@ export function Reader() {
           Show more
         </button>
       )}
-      <p className="mt-4 text-xs text-stone-400">
-        <span className="underline decoration-dotted underline-offset-4">Dotted</span> = not studied,{' '}
-        <span className="bg-amber-100">yellow</span> = learning, <span className="bg-red-100">red</span> = review. Tap a word for help.
-      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-stone-400">
+        {(['known', 'learning', 'review', 'unseen'] as const).map(x => (
+          <span key={x} className={clsx('px-2 py-0.5 rounded capitalize', STATUS_COLORS[x])}>{x}</span>
+        ))}
+        Tap a word for help.
+      </div>
     </div>
   )
 }
@@ -205,22 +210,23 @@ function VerseCard({ verse, settings, changed, onStatus }: {
         <span className="font-medium text-stone-600">{verse.ref}</span>
         {verse.knownPercent !== undefined && <span>{verse.knownPercent}% known</span>}
       </div>
-      <p className="text-xl leading-loose text-stone-800" lang="grc" style={{ fontFamily: "'Noto Serif', serif" }}>
+      {/* Each word is a column, so its transliteration and English stay with it when the line wraps */}
+      <div className="flex flex-wrap items-start gap-x-1.5 gap-y-3">
         {verse.words.map((w, i) => (
-          <span key={i}>
-            <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}
-              className={clsx('rounded px-0.5', MARK[changed[w.lemma] ?? w.status], open === i && 'ring-2 ring-amber-500')}>
-              {w.text}
-            </button>{' '}
-          </span>
+          <button key={i} onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}
+            className={clsx('flex flex-col items-center rounded-lg px-1.5 py-1', STATUS_COLORS[changed[w.lemma] ?? w.status],
+              open === i && 'ring-2 ring-amber-500')}>
+            <span className="text-xl" lang="grc" style={{ fontFamily: "'Noto Serif', serif" }}>{w.text}</span>
+            {translit && <span className="text-xs italic opacity-75">{w.translit}</span>}
+            {english && <span className="text-xs text-stone-700">{w.english || '–'}</span>}
+          </button>
         ))}
-      </p>
+      </div>
       {open !== null && verse.words[open] && (
         <WordHelp word={{ ...verse.words[open], status: changed[verse.words[open].lemma] ?? verse.words[open].status }}
           onStatus={onStatus} />
       )}
-      {translit && <p className="mt-2 text-sm italic text-stone-500">{verse.words.map(w => w.translit).join(' ')}</p>}
-      {english && <p className="mt-2 text-stone-700">{verse[settings.translation] || 'This translation has no such verse.'}</p>}
+      {english && <p className="mt-3 pt-2 border-t border-stone-100 text-stone-700">{verse[settings.translation] || 'This translation has no such verse.'}</p>}
 
       <div className="flex flex-wrap gap-4 mt-3 text-xs text-amber-700">
         {!settings.translit && (

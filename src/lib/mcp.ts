@@ -3,7 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { createCard, deleteCard, listCards, reviewCard, updateCard } from './cards'
 import { resolveWord } from './lemmas'
-import { books, findVerse, FOCUSES, LEVELS, Level, readAround, suggestVerses } from './reading'
+import { books, findVerse, FOCUSES, LEVELS, Level, readAround, sections, suggestVerses } from './reading'
 import { importNote } from './seed'
 import { getHistory, getStats, getStatus, listVocabulary, setWords, STATUSES } from './vocab'
 
@@ -120,7 +120,7 @@ export function buildServer(userId: string) {
       focus: z.enum(FOCUSES).default('none'),
       words: z.array(z.string().max(100)).max(20).optional(),
       count_studying: z.boolean().default(false),
-      book: z.string().max(30).optional().describe(`One of: ${books().join(', ')}`),
+      book: z.string().max(30).optional().describe(`A section (${sections().join(', ')}) or a book: ${books().join(', ')}`),
       limit: z.number().int().min(1).max(20).default(5),
       offset: z.number().int().min(0).default(0),
       translation,

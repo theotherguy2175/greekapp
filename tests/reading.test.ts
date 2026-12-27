@@ -42,11 +42,19 @@ describe('suggestVerses', () => {
     expect((await find({ level: 'any', focus: 'review' })).total).toBe(0)
   })
 
+  it('can limit to a section of books', async () => {
+    const r = await reading.suggestVerses(t.userId, { book: 'Gospels', level: 'any', limit: 10000 })
+    const found = new Set(r.verses.map(v => v.ref.replace(/ \d+:\d+$/, '')))
+    expect([...found].sort()).toEqual(['John', 'Luke', 'Mark', 'Matthew'])
+  })
+
   it('describes each word and carries both translations', async () => {
     const [v] = await reading.readAround(t.userId, reading.findVerse('john 1:1'), 0)
     expect(v.words.map(w => w.translit).slice(0, 5).join(' ')).toBe('en archē ēn ho logos,')
     expect(v.words[1].parsing).toBe('noun, dative, singular, feminine')
     expect(v.words[2].parsing).toBe('verb, 3rd person, imperfect, active, indicative, singular')
+    expect(v.words.map(w => w.english).slice(0, 5)).toEqual(['In [the]', 'beginning', 'was', 'the', 'Word'])
+    expect(v.words.every(w => w.status)).toBe(true)
     expect(v.blb).toContain('the Word was God')
     expect(v.asv).toContain('the Word was God')
     expect(describeTag('V--PAPNSM-')).toBe('verb, present, active, participle, nominative, singular, masculine')

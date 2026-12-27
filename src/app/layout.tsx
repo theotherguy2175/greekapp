@@ -62,7 +62,7 @@ export default function RootLayout({
               {children}
             </main>
             <footer className="px-4 py-6 text-center text-xs text-stone-400">
-              Word forms and grammar from{" "}
+              Word forms, grammar and word-by-word English from{" "}
               <a href="https://stepbible.github.io/STEPBible-Data/" className="underline">
                 STEPBible.org
               </a>{" "}

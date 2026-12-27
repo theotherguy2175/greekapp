@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { withUser } from '@/lib/api'
-import { books, Focus, FOCUSES, Level, LEVELS, readAround, suggestVerses } from '@/lib/reading'
+import { books, Focus, FOCUSES, Level, LEVELS, readAround, sections, suggestVerses } from '@/lib/reading'
 
 export async function GET(request: NextRequest) {
   const p = request.nextUrl.searchParams
@@ -11,6 +11,7 @@ export async function GET(request: NextRequest) {
     const focus = p.get('focus') as Focus
     return {
       books: books(),
+      sections: sections(),
       ...(await suggestVerses(userId, {
         level: Object.hasOwn(LEVELS, level) ? (level as Level) : undefined,
         focus: FOCUSES.includes(focus) ? focus : undefined,
