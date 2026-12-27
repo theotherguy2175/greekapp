@@ -2,6 +2,7 @@ import type { NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { compare } from 'bcryptjs'
 import { prisma } from './prisma'
+import { devLoginEnabled, devUser } from './devLogin'
 import { accountFor, oidc, webSignInEnabled } from './oidc'
 
 const providers: NextAuthOptions['providers'] = [
@@ -26,6 +27,11 @@ const providers: NextAuthOptions['providers'] = [
     },
   }),
 ]
+
+// Local testing only: see devLogin.ts for the guards
+if (devLoginEnabled()) {
+  providers.push(CredentialsProvider({ id: 'demo', name: 'Demo', credentials: {}, authorize: devUser }))
+}
 
 if (webSignInEnabled()) {
   providers.push({

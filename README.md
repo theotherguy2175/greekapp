@@ -43,6 +43,7 @@ exactly `<site>/mcp` and give the chat client user-delegated access.
 |---|---|
 | `OIDC_ISSUER` | e.g. `https://id.example.com` |
 | `OIDC_CLIENT_ID` | website client id |
+| `DEV_LOGIN` | `true` adds a no-password demo button for local testing; ignored unless `NEXTAUTH_URL` is `http://` |
 | `OIDC_SUBJECTS` | user ids allowed to sign in, comma separated |
 | `MCP_PUBLIC_URL` | public site address, without `/mcp` |
 | `MCP_CLIENT_IDS` | chat client ids allowed to call `/mcp` |
