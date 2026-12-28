@@ -5,6 +5,9 @@ import { useSession } from 'next-auth/react'
 import { LexiconEntry, Spelling } from '@/types/lexicon'
 import { SpellingNote } from './SpellingNote'
 import { accentKey } from '@/lib/lexicon/transliteration'
+import { clsx } from 'clsx'
+import { STATUS_COLORS } from '@/components/vocab/colors'
+import type { VocabStatus, VocabWords } from '@/hooks/useVocabStatus'
 
 interface WordCardProps {
   entry: LexiconEntry
@@ -14,9 +17,11 @@ interface WordCardProps {
   typed: string
   isBookmarked: boolean
   onToggleBookmark: () => void
+  word?: VocabWords[string]
+  onSetStatus: (lemma: string, status: VocabStatus) => void
 }
 
-export function WordCard({ entry, matchType, form, spelling, typed, isBookmarked, onToggleBookmark }: WordCardProps) {
+export function WordCard({ entry, matchType, form, spelling, typed, isBookmarked, onToggleBookmark, word, onSetStatus }: WordCardProps) {
   const { data: session } = useSession()
   const [expanded, setExpanded] = useState(false)
   const [bookmarking, setBookmarking] = useState(false)
@@ -118,32 +123,36 @@ export function WordCard({ entry, matchType, form, spelling, typed, isBookmarked
               </div>
             )}
           </div>
-        </div>
 
-        {session && (
-          <button
-            onClick={handleBookmark}
-            disabled={bookmarking}
-            className="flex-shrink-0 p-2 rounded-lg hover:bg-stone-100 transition-colors disabled:opacity-50"
-            title={isBookmarked ? 'Remove from flash cards' : 'Add to flash cards'}
-          >
-            <svg
-              className={`h-6 w-6 transition-colors ${
-                isBookmarked ? 'text-amber-500 fill-amber-500' : 'text-stone-400'
-              }`}
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              fill={isBookmarked ? 'currentColor' : 'none'}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
-              />
-            </svg>
-          </button>
-        )}
+          {session && (
+            <div className="mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2 text-sm">
+              <button
+                onClick={handleBookmark}
+                disabled={bookmarking}
+                className={clsx('px-3 py-1.5 rounded-lg font-medium disabled:opacity-50',
+                  isBookmarked ? 'bg-amber-100 text-amber-800' : 'bg-stone-100 text-stone-700 hover:bg-stone-200')}
+                title={isBookmarked ? 'Remove from flash cards' : 'Add to flash cards'}
+              >
+                {isBookmarked ? '★ In flash cards' : '☆ Add flash card'}
+              </button>
+              {word && (
+                <label className="flex items-center gap-1.5 text-stone-500">
+                  Vocabulary
+                  <select
+                    value={word.status}
+                    onChange={e => onSetStatus(word.lemma, e.target.value as VocabStatus)}
+                    className={clsx('rounded-lg px-2 py-1.5 capitalize', STATUS_COLORS[word.status])}
+                  >
+                    <option value="unseen">unseen</option>
+                    <option value="learning">learning</option>
+                    <option value="review">review</option>
+                    <option value="known">known</option>
+                  </select>
+                </label>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )
