@@ -26,6 +26,8 @@ Next.js + Prisma (SQLite) NT Greek dictionary with flash cards. Live: https://ko
   call these, so change behaviour there.
 - Schema changes: add `prisma/migrations/<ts>_name/migration.sql` (`prisma migrate diff`, strip the log lines), then
   `npx prisma generate`. `scripts/migrate.mjs` applies them at container start after a backup.
+- Vocabulary search uses `searchLemmas` (prefix and English guesses). Anything that changes a status must use
+  `resolveWord`, which never guesses.
 - Invariants: every query is scoped by userId; MCP tokens must have this server as audience, a listed client and a
   listed user; no secrets or personal word lists in this public repo.
 - Search: `src/lib/lexicon/search.ts` (form matches, then lemma prefix, then suffix stripping, then fuzzy).

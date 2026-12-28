@@ -1,5 +1,5 @@
 import { prisma } from './prisma'
-import { LEMMAS, Lemma, TOTAL_LEMMAS, TOTAL_OCCURRENCES, getLemma, resolveWord } from './lemmas'
+import { LEMMAS, Lemma, TOTAL_LEMMAS, TOTAL_OCCURRENCES, getLemma, resolveWord, searchLemmas } from './lemmas'
 
 export const STATUSES = ['known', 'learning', 'review', 'unseen'] as const
 export type Status = (typeof STATUSES)[number]
@@ -57,7 +57,7 @@ export async function listVocabulary(
   { status, q, limit = 50, offset = 0 }: { status?: Status; q?: string; limit?: number; offset?: number } = {},
 ) {
   const statuses = await statusMap(userId)
-  let rows: Lemma[] = q?.trim() ? resolveWord(q) : LEMMAS
+  let rows: Lemma[] = q?.trim() ? searchLemmas(q) : LEMMAS
   if (status) rows = rows.filter(l => (statuses.get(l.lemma) ?? 'unseen') === status)
   return {
     total: rows.length,

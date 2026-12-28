@@ -63,12 +63,12 @@ export function Vocabulary() {
       <input
         value={q}
         onChange={e => { setQ(e.target.value); setOffset(0) }}
-        placeholder="Find a word in any form (θεόν, theon)"
+        placeholder="Search Greek, transliteration or English (θεόν, theon, god)"
         aria-label="Find a word"
         className="w-full mb-4 px-4 py-2.5 rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
       />
       {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
-      <p className="text-sm text-stone-500 mb-2">{data.total.toLocaleString()} words, most frequent first</p>
+      <p className="text-sm text-stone-500 mb-2">{data.total.toLocaleString()} words{q.trim() ? ', best matches first' : ', most frequent first'}</p>
 
       <ul className="bg-white rounded-xl border border-stone-200 divide-y divide-stone-100">
         {data.words.map(w => (

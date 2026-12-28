@@ -2,6 +2,7 @@
 
 import { SearchResult } from '@/types/lexicon'
 import { WordCard } from './WordCard'
+import type { VocabStatus, VocabWords } from '@/hooks/useVocabStatus'
 
 interface SearchResultsProps {
   results: SearchResult[]
@@ -9,6 +10,8 @@ interface SearchResultsProps {
   query: string
   isBookmarked: (strongsId: string) => boolean
   onToggleBookmark: (entry: { strongsId: string; greek: string; shortDef: string }) => void
+  words: VocabWords
+  onSetStatus: (lemma: string, status: VocabStatus) => void
 }
 
 export function SearchResults({
@@ -17,6 +20,8 @@ export function SearchResults({
   query,
   isBookmarked,
   onToggleBookmark,
+  words,
+  onSetStatus,
 }: SearchResultsProps) {
   if (!query.trim()) {
     return (
@@ -70,6 +75,8 @@ export function SearchResults({
           spelling={result.spelling}
           typed={query.trim()}
           isBookmarked={isBookmarked(result.entry.strongsId)}
+          word={words[result.entry.strongsId]}
+          onSetStatus={onSetStatus}
           onToggleBookmark={() =>
             onToggleBookmark({
               strongsId: result.entry.strongsId,

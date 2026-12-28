@@ -99,3 +99,28 @@ export function lemmaForStrongs(strongsId: string, greek?: string): Lemma | unde
   const all = LEMMAS.filter(l => l.strongsId === strongsId)
   return all.find(l => greek && accentKey(l.lemma) === accentKey(greek)) ?? all[0]
 }
+
+let searchable: { lemma: Lemma; greek: string; latin: string; gloss: string }[] | undefined
+
+// For search boxes: whole words in any form first, then words that start that way, then English meanings.
+// Unlike resolveWord this is allowed to guess, so never use it to change a status.
+export function searchLemmas(query: string): Lemma[] {
+  const text = query.trim().normalize('NFC').toLowerCase()
+  if (!text) return []
+  searchable ??= LEMMAS.map(l => ({
+    lemma: l, greek: formKey(l.lemma), latin: loose(romanize(l.lemma)), gloss: l.gloss.toLowerCase(),
+  }))
+  const hits = new Set(resolveWord(text))
+  if (/\p{Script=Greek}/u.test(text)) {
+    const key = formKey(text)
+    for (const s of searchable) if (s.greek.startsWith(key)) hits.add(s.lemma)
+  } else {
+    const key = loose(text)
+    for (const s of searchable) if (s.latin.startsWith(key)) hits.add(s.lemma)
+    if (text.length > 1) {
+      const word = new RegExp(`\\b${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
+      for (const s of searchable) if (word.test(s.gloss)) hits.add(s.lemma)
+    }
+  }
+  return [...hits]
+}
